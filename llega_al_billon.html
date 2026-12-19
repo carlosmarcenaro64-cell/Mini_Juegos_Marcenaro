@@ -74,6 +74,37 @@ body{background:
 .answer-lock{animation:lockFlash .65s ease-in-out infinite alternate}
 @keyframes lockFlash{to{filter:brightness(1.6);box-shadow:0 0 30px #f6c75aaa}}
 .answer.selected{border-color:#f8d46b!important;box-shadow:0 0 0 2px #f8d46b55,0 0 26px #f8d46b44;transform:scale(1.015)}
+
+/* REDISEÑO: escenario televisivo inspirado en el concurso clásico */
+body{padding-left:0!important;padding-right:0!important;background:#020817;color:#fff;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 4%,#3167a8 0,transparent 33%),radial-gradient(ellipse at 12% 42%,#0b82c7 0,transparent 24%),radial-gradient(ellipse at 88% 40%,#6a35b8 0,transparent 28%),linear-gradient(180deg,#071b3b,#020611 78%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 7%,#6fcaff09 7.1% 7.25%,transparent 7.4% 14%);mask-image:linear-gradient(180deg,#000,transparent 78%)}
+header{max-width:1500px!important;padding:10px 18px 0!important}
+header>.glass{border-radius:10px!important;background:linear-gradient(90deg,#08152d,#102d58,#08152d)!important;border:1px solid #6bbfff88!important;box-shadow:0 0 25px #258dff44!important}
+main{max-width:1500px!important;margin-top:12px!important;padding:0 18px}
+.stage{min-height:190px!important;border-radius:18px!important;border:1px solid #7a9cff!important;background:radial-gradient(ellipse at 50% 0%,#a5bfff55,transparent 36%),linear-gradient(110deg,#071d45,#22135b 48%,#071c42)!important;box-shadow:0 0 0 5px #8c68ff22,0 0 55px #427dff66,inset 0 -35px 65px #020817!important}
+.stage:before{background:repeating-conic-gradient(from 0deg at 50% -20%,transparent 0deg 5deg,#91d5ff12 5.2deg 5.6deg,transparent 6deg 10deg)!important}
+.stage h1{font-size:clamp(25px,4vw,46px)!important;max-width:900px;margin:12px auto 0;line-height:1.05;text-shadow:0 0 22px #71baffaa;letter-spacing:.02em}
+.tv-kicker{background:#07142dcc!important;border-color:#7dcaff99!important}
+.game-layout{grid-template-columns:minmax(0,1fr) 250px!important;gap:14px!important;margin-top:14px!important}
+.game-screen{min-height:520px;border-radius:20px!important;padding:clamp(15px,2.5vw,30px)!important;border:1px solid #55c8ff!important;background:radial-gradient(ellipse at 50% 0%,#2464a0 0,transparent 45%),linear-gradient(160deg,#091c3b,#050817 65%,#101044)!important;box-shadow:0 0 0 4px #2c9bff22,0 0 45px #1679c955,inset 0 0 70px #030715!important}
+.game-screen:after{content:"✦  ✧  ✦";position:absolute;top:10px;left:0;right:0;text-align:center;color:#a5dcff55;letter-spacing:2.5em;font-size:20px;pointer-events:none}
+#question{min-height:115px!important;justify-content:center;text-align:center;padding:18px 24px!important;margin-top:18px;border:2px solid #60caff;border-radius:30px 18px 30px 18px;background:linear-gradient(100deg,#080b16f5,#1b1b2df5,#080b16f5);box-shadow:0 0 0 4px #101e3e,0 0 25px #38aaff55,inset 0 0 25px #fff1;font-size:clamp(18px,2.2vw,27px)!important}
+#answers{gap:10px!important;margin-top:18px!important}
+.answer{min-height:66px!important;border:2px solid #5e9fd4!important;border-radius:26px 14px 26px 14px!important;background:linear-gradient(100deg,#10151f,#252a39 50%,#080d18)!important;box-shadow:inset 0 2px #fff2,0 6px 18px #0008!important;padding:13px 18px!important;font-size:clamp(14px,1.35vw,18px)!important}
+.answer .letter{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:#172f50;color:#ffc95a;border:1px solid #e6bd5b88}
+.answer.selected{background:linear-gradient(90deg,#755018,#d69c2c,#604012)!important;color:#fff!important;border-color:#ffe58a!important;box-shadow:0 0 0 3px #ffcf5b55,0 0 35px #ffbd3e99!important}
+.answer.correct{background:linear-gradient(90deg,#176b35,#62d52c,#147a37)!important;color:#07160a!important;border-color:#b7ff79!important}
+.answer.wrong{background:linear-gradient(90deg,#741b36,#df3d56,#541126)!important;border-color:#ff8293!important}
+.ladder{gap:5px!important}
+aside.glass{border-radius:18px!important;background:linear-gradient(180deg,#101a3b,#070d20)!important;border:1px solid #9b80ff88!important;box-shadow:0 0 30px #542bb655,inset 0 0 30px #16154a!important}
+.ladder-row{border-radius:7px!important;background:linear-gradient(90deg,#101b3c,#080f25)!important;border-color:#4c6b9c55!important;font-size:13px!important;padding:8px 10px!important}
+.ladder-row.current{background:linear-gradient(90deg,#9a641c,#f5d36c,#8b5718)!important;color:#111!important;border-color:#fff0a1!important}
+.ladder-row.safe{border-color:#38c99a!important}
+.confirm-main{border-radius:30px!important;min-width:min(100%,360px);font-size:14px}
+.btn{border-radius:20px}
+#feedback{min-height:34px}
+@media(max-width:760px){main{padding:0 10px}.game-layout{grid-template-columns:1fr!important}.game-screen{min-height:unset}.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.ladder-row{font-size:10px!important;padding:6px!important}.stage{min-height:160px!important}.answer{min-height:58px!important}}
 </style>
 </head>
 <body class="px-3 pb-8">
@@ -89,8 +120,8 @@ body{background:
   <div class="absolute inset-0 opacity-20 pointer-events-none" style="background:repeating-conic-gradient(from 0deg at 50% 0%,transparent 0deg 8deg,#4e9be9 8.3deg 8.6deg,transparent 9deg 16deg)"></div>
   <div class="relative">
    <div class="tv-kicker text-[10px] sm:text-xs font-black tracking-[.25em]"><i class="tv-dot"></i> EN DIRECTO • EL GRAN CONCURSO</div>
-   <h1 class="gold text-3xl sm:text-5xl font-black tracking-tight mt-2">LLEGA AL BILLÓN</h1>
-   <p class="text-slate-200 text-xs sm:text-sm mt-2">15 preguntas para llegar a <strong class="gold">$1,000,000,000</strong>. ¿Te atreves?</p>
+   <h1 class="gold text-3xl sm:text-5xl font-black tracking-tight mt-2">¿QUIÉN QUIERE SER MILLONARIO?</h1>
+   <p class="text-slate-200 text-xs sm:text-sm mt-2">15 preguntas para ganar hasta <strong class="gold">$1,000,000</strong>. ¿Te atreves?</p>
     <div class="flex justify-center gap-1 mt-4" aria-hidden="true"><span class="w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_12px_#fcd34d]"></span><span class="w-2 h-2 rounded-full bg-sky-300"></span><span class="w-2 h-2 rounded-full bg-fuchsia-300"></span><span class="w-2 h-2 rounded-full bg-sky-300"></span><span class="w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_12px_#fcd34d]"></span></div>
    <div class="flex justify-center gap-2 mt-4 flex-wrap"><span class="rounded-full bg-sky-400/10 border border-sky-300/20 px-3 py-1 text-[10px]">🌎 Cultura general</span><span class="rounded-full bg-amber-400/10 border border-amber-300/20 px-3 py-1 text-[10px]">📈 Dificultad progresiva</span><span class="rounded-full bg-emerald-400/10 border border-emerald-300/20 px-3 py-1 text-[10px]">🃏 4 comodines</span></div>
   </div>
@@ -124,7 +155,7 @@ body{background:
   <aside class="glass rounded-3xl p-3 sm:p-4">
    <div class="flex items-center justify-between mb-3"><h2 class="font-black text-sm">🏆 Escalera de premios</h2><span class="text-[9px] text-slate-400">15 NIVELES</span></div>
    <div id="ladder" class="ladder flex flex-col-reverse gap-1.5"></div>
-   <div class="mt-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/20"><div class="text-[9px] text-emerald-300 font-black">PREMIOS GARANTIZADOS</div><div class="text-xs text-slate-300 mt-1">Pregunta 5: $1,000,000<br>Pregunta 10: $32,000,000</div></div>
+   <div class="mt-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/20"><div class="text-[9px] text-emerald-300 font-black">PREMIOS GARANTIZADOS</div><div class="text-xs text-slate-300 mt-1">Pregunta 5: $1,000<br>Pregunta 10: $50,000</div></div>
   </aside>
  </div>
 </main>
@@ -142,7 +173,7 @@ body{background:
  </div>
 </div>
 <script>
-const prizes=[50000,100000,250000,500000,1000000,2000000,4000000,8000000,16000000,32000000,64000000,125000000,250000000,500000000,1000000000];
+const prizes=[100,200,300,500,1000,2000,5000,10000,25000,50000,100000,150000,250000,500000,1000000];
 const bank=[
 {c:"Geografía",d:1,q:"¿Cuál es la capital de El Salvador?",a:["San Salvador","Santa Ana","San Miguel","La Libertad"],k:0,e:"San Salvador es la capital y principal centro político del país."},
 {c:"Ciencia",d:1,q:"¿Qué planeta es conocido como el planeta rojo?",a:["Venus","Marte","Júpiter","Mercurio"],k:1,e:"Marte recibe ese nombre por el óxido de hierro de su superficie."},
