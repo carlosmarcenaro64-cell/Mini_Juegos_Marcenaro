@@ -12,13 +12,63 @@
 .answer:hover:not(:disabled){border-color:#ffd76a;transform:translateY(-2px);background:#193b69}.answer.selected{border-color:#ffc94a;background:linear-gradient(100deg,#68471c,#302b28)}.answer.correct{border-color:#34d399;background:#064e3b}.answer.wrong{border-color:#fb7185;background:#571b30}.answer:disabled{cursor:default;opacity:.9}
 .letter{color:#f8c84c;font-weight:900}.btn{border:1px solid #ffffff24;background:#ffffff0b;border-radius:13px;padding:11px 13px;font-weight:800;transition:.18s}.btn:active{transform:scale(.96)}.btn:disabled{opacity:.35;cursor:not-allowed}.joker{border-color:#d6ae4b66;background:linear-gradient(145deg,#352b18,#171d2c)}.ladder-row{border:1px solid #ffffff0c;background:#0c1b36;border-radius:9px;padding:7px 10px;display:flex;align-items:center;gap:8px;font-size:12px}.ladder-row.current{border-color:#ffd76a;background:linear-gradient(90deg,#60451a,#1a2b49);box-shadow:0 0 18px #eab84b35;color:#ffe49a}.ladder-row.safe{border-color:#2e9b79}.ladder-row.passed{color:#86efac}.pulse{animation:pulse 1.8s infinite}@keyframes pulse{50%{box-shadow:0 0 25px #eab84b55}}@keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}.pop{animation:pop .35s ease both}.modal{background:#020617dc;backdrop-filter:blur(12px)}.timerbar{height:5px;background:#ffffff14;border-radius:99px;overflow:hidden}.timerbar>i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#facc15,#fb7185);width:100%;transition:width .3s}
 @media(max-width:640px){.answer{min-height:54px;padding:10px;font-size:13px}.game-layout{grid-template-columns:1fr!important}.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.ladder-row{padding:6px;font-size:10px}.ladder-row span:last-child{font-size:10px}}
+
+/* ESCENARIO DE CONCURSO: iluminación, marquesina y suspenso */
+body{background:
+ radial-gradient(ellipse at 50% -12%,#285aa0 0,transparent 42%),
+ radial-gradient(ellipse at 8% 35%,#6b2d83 0,transparent 25%),
+ radial-gradient(ellipse at 92% 35%,#7b4a18 0,transparent 22%),#020611}
+.stage{isolation:isolate;min-height:210px;border:1px solid #e8bd5b66;
+ box-shadow:0 0 0 5px #d99b2920,0 0 45px #1d72c866,inset 0 0 60px #020817}
+.stage:before,.stage:after{content:"";position:absolute;inset:-20% 0 auto;height:150%;
+ pointer-events:none;z-index:-1;background:linear-gradient(105deg,transparent 35%,#83c5ff18 48%,transparent 60%);
+ transform:translateX(-100%);animation:spotSweep 8s ease-in-out infinite}
+.stage:after{animation-delay:4s;transform:translateX(100%) scaleX(-1)}
+@keyframes spotSweep{0%,18%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}
+.gold{background:linear-gradient(180deg,#fff4b4 0%,#ffd76a 40%,#b9791c 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 14px #ffc94b66)}
+.stage h1{letter-spacing:.04em}
+.tv-kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid #f5ce6b66;
+ background:#1d2b46;padding:6px 13px;border-radius:999px;color:#ffe6a0;
+ box-shadow:0 0 22px #f0b83d22}
+.tv-dot{width:7px;height:7px;border-radius:50%;background:#ffcf55;box-shadow:0 0 12px #ffcf55;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25;transform:scale(.7)}}
+.game-screen{position:relative;overflow:hidden;border:1px solid #7ab6ff35;
+ background:radial-gradient(ellipse at 50% 0%,#1b4778 0,transparent 65%),linear-gradient(150deg,#0c1b38,#050a18);
+ box-shadow:inset 0 1px #fff2,0 18px 50px #0008}
+.game-screen:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;
+ background:repeating-linear-gradient(0deg,transparent 0 3px,#9ac9ff 4px,transparent 5px)}
+.answer{position:relative;overflow:hidden;box-shadow:inset 0 1px #ffffff12,0 7px 18px #0004}
+.answer:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#fff1 50%,transparent 70%);
+ transform:translateX(-120%);transition:transform .5s}
+.answer:hover:not(:disabled):before{transform:translateX(120%)}
+.answer.selected{animation:answerLock .7s ease infinite alternate}
+@keyframes answerLock{to{box-shadow:0 0 25px #f5bd4a66,inset 0 0 18px #f5bd4a22}}
+.answer.correct{animation:correctFlash .65s ease 2}
+@keyframes correctFlash{50%{box-shadow:0 0 35px #34d399aa;transform:scale(1.015)}}
+.answer.wrong{animation:wrongFlash .35s ease 2}
+@keyframes wrongFlash{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#question{position:relative;text-shadow:0 2px 18px #7dbdff22}
+.question-reveal{animation:questionReveal .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes questionReveal{from{opacity:0;filter:blur(8px);transform:translateY(12px)}to{opacity:1;filter:blur(0);transform:none}}
+.ladder-row{transition:all .25s}
+.ladder-row.current{animation:ladderGlow 1.5s ease-in-out infinite alternate}
+@keyframes ladderGlow{to{box-shadow:0 0 25px #f6c75a66;filter:brightness(1.2)}}
+.btn:not(:disabled):hover{filter:brightness(1.15);transform:translateY(-1px)}
+#feedback{line-height:1.55}
+.confetti{position:fixed;top:-15px;width:8px;height:14px;z-index:80;pointer-events:none;animation:confettiFall 2.6s linear forwards}
+@keyframes confettiFall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+#modal .glass{border-color:#eac15b88;box-shadow:0 0 0 5px #eac15b18,0 0 70px #eab84b44}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body class="px-3 pb-8">
 <header class="max-w-6xl mx-auto pt-3">
  <div class="glass rounded-2xl p-3 flex items-center justify-between gap-3">
   <a href="index.html" class="text-xs sm:text-sm text-sky-200 font-bold">← Mini Juegos</a>
-  <div class="text-center"><div class="font-black text-sm sm:text-base">MINI JUEGOS <span class="text-amber-300">MARCENARO</span></div><div class="text-[10px] text-slate-400 tracking-widest">CONCURSO DE CULTURA GENERAL</div></div>
+  <div class="text-center"><div class="font-black text-sm sm:text-base">MINI JUEGOS <span class="text-amber-300">MARCENARO</span></div><div class="text-[10px] text-slate-400 tracking-widest">CONCURSO DE CULTURA GENERAL • EDICIÓN ESPECIAL</div></div>
   <button id="soundBtn" class="btn text-xs">🔊</button>
  </div>
 </header>
@@ -26,9 +76,10 @@
  <section class="stage rounded-3xl border border-sky-300/15 p-4 sm:p-6 text-center relative overflow-hidden">
   <div class="absolute inset-0 opacity-20 pointer-events-none" style="background:repeating-conic-gradient(from 0deg at 50% 0%,transparent 0deg 8deg,#4e9be9 8.3deg 8.6deg,transparent 9deg 16deg)"></div>
   <div class="relative">
-   <div class="text-[10px] sm:text-xs font-black tracking-[.35em] text-sky-200">EL GRAN CONCURSO</div>
+   <div class="tv-kicker text-[10px] sm:text-xs font-black tracking-[.25em]"><i class="tv-dot"></i> EN DIRECTO • EL GRAN CONCURSO</div>
    <h1 class="gold text-3xl sm:text-5xl font-black tracking-tight mt-2">LLEGA AL BILLÓN</h1>
-   <p class="text-slate-300 text-xs sm:text-sm mt-2">15 preguntas. 4 comodines. Un premio extraordinario.</p>
+   <p class="text-slate-200 text-xs sm:text-sm mt-2">15 preguntas para llegar a <strong class="gold">$1,000,000,000</strong>. ¿Te atreves?</p>
+    <div class="flex justify-center gap-1 mt-4" aria-hidden="true"><span class="w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_12px_#fcd34d]"></span><span class="w-2 h-2 rounded-full bg-sky-300"></span><span class="w-2 h-2 rounded-full bg-fuchsia-300"></span><span class="w-2 h-2 rounded-full bg-sky-300"></span><span class="w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_12px_#fcd34d]"></span></div>
    <div class="flex justify-center gap-2 mt-4 flex-wrap"><span class="rounded-full bg-sky-400/10 border border-sky-300/20 px-3 py-1 text-[10px]">🌎 Cultura general</span><span class="rounded-full bg-amber-400/10 border border-amber-300/20 px-3 py-1 text-[10px]">📈 Dificultad progresiva</span><span class="rounded-full bg-emerald-400/10 border border-emerald-300/20 px-3 py-1 text-[10px]">🃏 4 comodines</span></div>
   </div>
  </section>
@@ -39,7 +90,7 @@
     <div class="glass rounded-xl p-3 text-center"><div class="text-[9px] text-slate-400">PREMIO ACTUAL</div><div id="currentPrize" class="text-sm sm:text-lg font-black gold">$0</div></div>
     <div class="glass rounded-xl p-3 text-center"><div class="text-[9px] text-slate-400">RÉCORD</div><div id="record" class="text-sm sm:text-lg font-black text-emerald-300">$0</div></div>
    </div>
-   <div class="glass rounded-3xl p-4 sm:p-6">
+   <div class="game-screen rounded-3xl p-4 sm:p-6">
     <div class="flex items-center justify-between gap-2 mb-4"><span id="category" class="text-[10px] font-black tracking-widest text-sky-200 bg-sky-400/10 border border-sky-300/20 rounded-full px-3 py-1">CULTURA GENERAL</span><span id="difficulty" class="text-[10px] text-amber-200 font-bold">NIVEL 1 • FÁCIL</span></div>
     <div id="question" class="text-lg sm:text-2xl leading-snug font-extrabold min-h-[86px] flex items-center">Prepárate para comenzar.</div>
     <div class="timerbar mt-3"><i id="timerFill"></i></div>
@@ -95,19 +146,105 @@ const bank=[
 {c:"Biología",d:5,q:"¿Qué científico acuñó el término 'célula' al observar corcho?",a:["Antonie van Leeuwenhoek","Robert Hooke","Louis Pasteur","Matthias Schleiden"],k:1,e:"Robert Hooke utilizó el término en 1665."},
 {c:"Astronomía",d:5,q:"¿Qué astrónomo calculó las leyes del movimiento planetario?",a:["Tycho Brahe","Johannes Kepler","Edwin Hubble","Carl Sagan"],k:1,e:"Johannes Kepler describió matemáticamente las órbitas planetarias."},
 {c:"Historia",d:5,q:"¿En qué ciudad se firmó la paz que puso fin a la Guerra de los Treinta Años?",a:["Augsburgo","Westfalia (Münster y Osnabrück)","Viena","Ginebra"],k:1,e:"La Paz de Westfalia se negoció y firmó en Münster y Osnabrück en 1648."},
-{c:"Ciencia",d:5,q:"¿Qué constante física relaciona la energía de un fotón con su frecuencia?",a:["Constante de Boltzmann","Constante de Planck","Constante gravitacional","Número de Avogadro"],k:1,e:"La ecuación es E = hν, donde h es la constante de Planck."}
+{c:"Ciencia",d:5,q:"¿Qué constante física relaciona la energía de un fotón con su frecuencia?",a:["Constante de Boltzmann","Constante de Planck","Constante gravitacional","Número de Avogadro"],k:1,e:"La ecuación es E = hν, donde h es la constante de Planck."},
+{c:"Geografía",d:1,q:"¿Qué país tiene forma de bota en el mapa?",a:["Grecia","Italia","Portugal","Croacia"],k:1,e:"La península italiana suele describirse por su forma de bota."},
+{c:"Naturaleza",d:1,q:"¿Cuántas patas tiene una araña?",a:["6","8","10","12"],k:1,e:"Las arañas pertenecen a los arácnidos y tienen ocho patas."},
+{c:"Cultura",d:1,q:"¿Qué instrumento tiene teclas blancas y negras?",a:["Violín","Flauta","Piano","Trompeta"],k:2,e:"El piano produce sonido mediante martillos que golpean cuerdas."},
+{c:"Ciencia",d:1,q:"¿Qué órgano bombea la sangre por el cuerpo?",a:["Pulmón","Hígado","Corazón","Riñón"],k:2,e:"El corazón impulsa la sangre a través del sistema circulatorio."},
+{c:"Deportes",d:1,q:"¿En qué deporte se utiliza una raqueta y un volante?",a:["Tenis","Bádminton","Squash","Pádel"],k:1,e:"El volante es el proyectil característico del bádminton."},
+{c:"Geografía",d:1,q:"¿Cuál es el idioma oficial predominante de Brasil?",a:["Español","Portugués","Francés","Italiano"],k:1,e:"Brasil es el país más grande de habla portuguesa."},
+{c:"Cine",d:1,q:"¿Cómo se llama el muñeco vaquero de Toy Story?",a:["Buzz","Woody","Rex","Andy"],k:1,e:"Woody es el vaquero protagonista de la saga."},
+{c:"Ciencia",d:1,q:"¿A qué temperatura hierve el agua al nivel del mar?",a:["50 °C","75 °C","100 °C","120 °C"],k:2,e:"A presión atmosférica estándar, hierve aproximadamente a 100 °C."},
+{c:"Geografía",d:1,q:"¿En qué país está la Torre Eiffel?",a:["Italia","Francia","Bélgica","Suiza"],k:1,e:"La Torre Eiffel está en París, Francia."},
+{c:"Naturaleza",d:1,q:"¿Qué animal es conocido como el rey de la selva?",a:["Tigre","León","Leopardo","Gorila"],k:1,e:"El león recibe popularmente ese sobrenombre."},
+{c:"Historia",d:2,q:"¿Qué civilización construyó Machu Picchu?",a:["Maya","Azteca","Inca","Olmeca"],k:2,e:"Machu Picchu fue construido por los incas en los Andes peruanos."},
+{c:"Ciencia",d:2,q:"¿Cuál es el gas más abundante en la atmósfera terrestre?",a:["Oxígeno","Nitrógeno","Argón","Dióxido de carbono"],k:1,e:"El nitrógeno constituye cerca del 78 % del aire seco."},
+{c:"Geografía",d:2,q:"¿Cuál es la capital de Canadá?",a:["Toronto","Vancouver","Ottawa","Montreal"],k:2,e:"Ottawa es la capital federal de Canadá."},
+{c:"Literatura",d:2,q:"¿Quién escribió Romeo y Julieta?",a:["Charles Dickens","William Shakespeare","Oscar Wilde","Jane Austen"],k:1,e:"La tragedia es una de las obras más conocidas de Shakespeare."},
+{c:"Cuerpo humano",d:2,q:"¿Cuántos huesos tiene normalmente un adulto?",a:["186","206","226","246"],k:1,e:"El esqueleto adulto suele tener 206 huesos."},
+{c:"Tecnología",d:2,q:"¿Qué empresa desarrolló el sistema operativo Android originalmente?",a:["Apple","Google","Microsoft","IBM"],k:1,e:"Google adquirió Android Inc. y desarrolló la plataforma."},
+{c:"Deportes",d:2,q:"¿Cada cuántos años se celebran normalmente los Juegos Olímpicos de verano?",a:["2","3","4","5"],k:2,e:"Los Juegos Olímpicos de verano se celebran cada cuatro años."},
+{c:"Geografía",d:2,q:"¿Qué río atraviesa la ciudad de Londres?",a:["Sena","Támesis","Danubio","Rin"],k:1,e:"El río Támesis atraviesa Londres."},
+{c:"Música",d:2,q:"¿Qué grupo lanzó el álbum Abbey Road?",a:["Queen","The Beatles","ABBA","The Rolling Stones"],k:1,e:"Abbey Road es uno de los álbumes más famosos de The Beatles."},
+{c:"Ciencia",d:2,q:"¿Qué vitamina produce la piel al exponerse a la luz solar?",a:["Vitamina A","Vitamina B12","Vitamina C","Vitamina D"],k:3,e:"La radiación UVB permite la síntesis cutánea de vitamina D."},
+{c:"Historia",d:3,q:"¿Quién fue el primer ser humano en viajar al espacio?",a:["Neil Armstrong","Yuri Gagarin","John Glenn","Valentina Tereshkova"],k:1,e:"Yuri Gagarin realizó el primer vuelo espacial tripulado en 1961."},
+{c:"Geografía",d:3,q:"¿Qué estrecho separa Europa de África?",a:["Bósforo","Gibraltar","Dardanelos","Magallanes"],k:1,e:"El estrecho de Gibraltar separa España y Marruecos."},
+{c:"Ciencia",d:3,q:"¿Qué tipo de enlace comparte pares de electrones?",a:["Iónico","Covalente","Metálico","Puente salino"],k:1,e:"En un enlace covalente los átomos comparten pares electrónicos."},
+{c:"Arte",d:3,q:"¿Qué artista pintó Guernica?",a:["Salvador Dalí","Joan Miró","Pablo Picasso","Francisco de Goya"],k:2,e:"Picasso pintó Guernica en 1937 como respuesta al bombardeo."},
+{c:"Historia",d:3,q:"¿Qué imperio tenía como capital a Constantinopla?",a:["Imperio bizantino","Imperio mongol","Imperio carolingio","Imperio persa"],k:0,e:"Constantinopla fue la capital del Imperio romano de Oriente o bizantino."},
+{c:"Astronomía",d:3,q:"¿Qué planeta tiene el día más largo en relación con su rotación?",a:["Marte","Venus","Saturno","Neptuno"],k:1,e:"Venus tarda más en girar sobre su eje que en orbitar el Sol."},
+{c:"Literatura",d:3,q:"¿En qué novela aparece el personaje Raskólnikov?",a:["Los miserables","Crimen y castigo","Madame Bovary","El proceso"],k:1,e:"Raskólnikov es el protagonista de Crimen y castigo, de Dostoyevski."},
+{c:"Ciencia",d:3,q:"¿Cuál es la unidad de fuerza en el Sistema Internacional?",a:["Julio","Vatio","Newton","Pascal"],k:2,e:"La fuerza se mide en newtons."},
+{c:"Geografía",d:3,q:"¿Qué país posee la región de Transilvania?",a:["Hungría","Rumanía","Serbia","Bulgaria"],k:1,e:"Transilvania es una región histórica de Rumanía."},
+{c:"Historia",d:3,q:"¿Qué reina egipcia estuvo vinculada políticamente con Julio César y Marco Antonio?",a:["Nefertiti","Hatshepsut","Cleopatra VII","Ankhesenamón"],k:2,e:"Cleopatra VII mantuvo alianzas con ambos líderes romanos."},
+{c:"Química",d:4,q:"¿Cuál es el número de Avogadro aproximado?",a:["6.022 × 10²³","3.14 × 10⁸","9.81 × 10²","1.602 × 10⁻¹⁹"],k:0,e:"La constante de Avogadro es aproximadamente 6.02214076 × 10²³ mol⁻¹."},
+{c:"Historia",d:4,q:"¿Qué conferencia de 1884–1885 reguló el reparto colonial europeo de África?",a:["Conferencia de Yalta","Conferencia de Berlín","Congreso de Viena","Conferencia de Bandung"],k:1,e:"La Conferencia de Berlín estableció reglas para la expansión colonial en África."},
+{c:"Biología",d:4,q:"¿Qué molécula transporta la información genética en la mayoría de los seres vivos?",a:["ATP","ADN","Glucosa","Colágeno"],k:1,e:"El ADN almacena la información hereditaria."},
+{c:"Física",d:4,q:"¿Qué principio establece que no se pueden conocer simultáneamente con precisión arbitraria posición y momento?",a:["Principio de Pascal","Principio de incertidumbre","Principio de Arquímedes","Principio de Fermat"],k:1,e:"El principio de incertidumbre fue formulado por Werner Heisenberg."},
+{c:"Geografía",d:4,q:"¿Cuál es el lago más profundo del mundo?",a:["Tanganica","Superior","Baikal","Victoria"],k:2,e:"El lago Baikal, en Siberia, alcanza aproximadamente 1,642 metros."},
+{c:"Literatura",d:4,q:"¿Quién escribió la novela El nombre de la rosa?",a:["Italo Calvino","Umberto Eco","Primo Levi","Alessandro Manzoni"],k:1,e:"Umberto Eco publicó la novela en 1980."},
+{c:"Matemáticas",d:4,q:"¿Cuánto suman los ángulos interiores de un dodecágono?",a:["1,440°","1,620°","1,800°","1,980°"],k:2,e:"La suma es (12−2) × 180°, es decir, 1,800°. "},
+{c:"Astronomía",d:4,q:"¿Qué misión llevó por primera vez seres humanos a la superficie lunar?",a:["Apollo 8","Apollo 11","Apollo 13","Gemini 8"],k:1,e:"Apollo 11 logró el primer alunizaje tripulado en 1969."},
+{c:"Historia",d:4,q:"¿Qué documento inglés de 1215 limitó ciertos poderes del rey Juan?",a:["Petición de Derechos","Carta Magna","Bill of Rights","Edicto de Nantes"],k:1,e:"La Carta Magna fue acordada en 1215."},
+{c:"Química",d:4,q:"¿Qué elemento tiene el símbolo químico Sb?",a:["Estaño","Antimonio","Selenio","Samario"],k:1,e:"Sb procede del nombre latino stibium, usado para el antimonio."},
+{c:"Física",d:5,q:"¿Qué ecuación expresa la relación entre curvatura del espacio-tiempo y energía-momento en relatividad general?",a:["Ecuación de Schrödinger","Ecuación de campo de Einstein","Ecuación de Dirac","Ley de Hubble"],k:1,e:"Las ecuaciones de campo de Einstein relacionan geometría del espacio-tiempo y contenido energético."},
+{c:"Historia",d:5,q:"¿Qué acuerdo de 1494 dividió áreas de expansión ultramarina entre Castilla y Portugal?",a:["Tratado de Utrecht","Tratado de Tordesillas","Tratado de Alcáçovas","Tratado de Zaragoza"],k:1,e:"El Tratado de Tordesillas estableció una línea de demarcación en el Atlántico."},
+{c:"Matemáticas",d:5,q:"¿Cuál es el nombre del problema que pregunta si P es igual a NP?",a:["Conjetura de Goldbach","Problema P versus NP","Conjetura de Collatz","Último teorema de Fermat"],k:1,e:"P versus NP es uno de los problemas abiertos más importantes de la informática teórica."},
+{c:"Biología",d:5,q:"¿Qué enzima sintetiza ARN utilizando una hebra de ADN como molde?",a:["ADN ligasa","ARN polimerasa","Helicasa","Telomerasa"],k:1,e:"La ARN polimerasa cataliza la transcripción."},
+{c:"Filosofía",d:5,q:"¿Qué filósofo escribió la Crítica de la razón pura?",a:["Hegel","Immanuel Kant","Descartes","Spinoza"],k:1,e:"Kant publicó la primera edición en 1781."},
+{c:"Astronomía",d:5,q:"¿Cuál es el límite aproximado de masa de una enana blanca no rotante?",a:["0.4 masas solares","1.4 masas solares","3 masas solares","10 masas solares"],k:1,e:"El límite de Chandrasekhar es aproximadamente 1.4 masas solares."},
+{c:"Lingüística",d:5,q:"¿Qué estudia la morfología en lingüística?",a:["Los sonidos del habla","La estructura interna de las palabras","El significado contextual","El orden de las oraciones"],k:1,e:"La morfología estudia cómo se forman y estructuran las palabras."},
+{c:"Historia",d:5,q:"¿Qué emperador romano promulgó el Edicto de Milán junto con Licinio?",a:["Nerón","Constantino","Trajano","Teodosio"],k:1,e:"Constantino y Licinio acordaron el edicto en 313."},
+{c:"Química",d:5,q:"¿Qué regla describe la distribución de electrones en orbitales degenerados antes de aparearse?",a:["Regla de Hund","Principio de Le Châtelier","Regla de Markovnikov","Ley de Raoult"],k:0,e:"La regla de Hund favorece la ocupación individual de orbitales degenerados con espines paralelos."}
+
 ];
 const $=id=>document.getElementById(id);let level=0,active=false,locked=false,used={fifty:false,audience:false,phone:false,second:false},secondArmed=false,hidden=[],selected=-1,record=Number(localStorage.getItem("bill_record")||0),prize=0,wrongAnswer=false,audioOn=true;
 $("record").textContent=money(record);
 function money(n){return "$"+Number(n).toLocaleString("en-US")}
-function shuffledQuestions(){let groups=[1,2,3,4,5].map(d=>bank.filter(x=>x.d===d).sort(()=>Math.random()-.5));return groups.flatMap(g=>g.slice(0,3))}
+function shuffleArray(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function shuffledQuestions(){
+ const key="bill_recent_questions";
+ let recent=[];try{recent=JSON.parse(localStorage.getItem(key)||"[]")}catch{}
+ const chosen=[];
+ for(let d=1;d<=5;d++){
+   let pool=shuffleArray(bank.filter(x=>x.d===d&&!recent.includes(x.q)));
+   if(pool.length<3)pool=shuffleArray(bank.filter(x=>x.d===d));
+   chosen.push(...pool.slice(0,3));
+ }
+ const fresh=chosen.map(x=>x.q);
+ localStorage.setItem(key,JSON.stringify([...recent,...fresh].slice(-45)));
+ return shuffleDifficultyOrder(chosen);
+}
+function shuffleDifficultyOrder(items){
+ // Mantiene la progresión: tres preguntas de cada dificultad, mezcladas dentro de cada bloque.
+ return [1,2,3,4,5].flatMap(d=>shuffleArray(items.filter(x=>x.d===d)));
+}
 let questions=[];
 function drawLadder(){ $("ladder").innerHTML=prizes.map((p,i)=>{let n=i+1,cl=n===level+1&&active?"current":n===5||n===10?"safe":n<=level?"passed":"";return `<div class="ladder-row ${cl}"><b class="w-5">${n}</b><span class="flex-1">${money(p)}</span>${n===5||n===10?'<span>◆</span>':''}</div>`}).join("");}
+let audioCtx=null;
+function tone(freq=440,duration=.16,type="sine",volume=.045){
+ if(!audioOn)return;
+ try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+ osc.type=type;osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
+ gain.gain.setValueAtTime(volume,audioCtx.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+ osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration);
+ }catch(e){}
+}
+function fanfare(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.32,"triangle",.055),i*125))}
+function suspense(){[330,392,440].forEach((f,i)=>setTimeout(()=>tone(f,.12,"sine",.025),i*95))}
+function confettiBurst(){
+ const symbols=["✦","◆","●","★"];
+ for(let i=0;i<34;i++){const el=document.createElement("i");el.className="confetti";el.textContent=symbols[i%symbols.length];
+ el.style.left=Math.random()*100+"vw";el.style.color=["#ffd76a","#7dd3fc","#c4b5fd","#34d399"][i%4];
+ el.style.animationDelay=Math.random()*.55+"s";document.body.appendChild(el);setTimeout(()=>el.remove(),3300)}
+}
 function render(){const q=questions[level];$("qNum").textContent=(level+1)+" / 15";$("currentPrize").textContent=money(prize);$("record").textContent=money(record);$("category").textContent=q.c.toUpperCase();$("difficulty").textContent="NIVEL "+q.d+" • "+["","FÁCIL","INTERMEDIO","AVANZADO","DIFÍCIL","EXPERTO"][q.d];$("question").textContent=q.q;$("feedback").textContent="";$("answers").innerHTML=q.a.map((a,i)=>`<button class="answer" data-i="${i}"><span class="letter">${"ABCD"[i]}:</span><span>${a}</span></button>`).join("");[...$("answers").children].forEach(b=>b.onclick=()=>choose(Number(b.dataset.i)));$("walk").disabled=false;drawLadder();updateJokers();}
 function updateJokers(){["fifty","audience","phone","second"].forEach(id=>{$(id).disabled=!active||used[id]||locked});}
-function start(){questions=shuffledQuestions();level=0;prize=0;active=true;locked=false;used={fifty:false,audience:false,phone:false,second:false};secondArmed=false;hidden=[];$("start").textContent="Reiniciar concurso";$("start").onclick=()=>{if(confirm("¿Reiniciar el concurso? Perderás el avance actual."))start()};render();}
+function start(){questions=shuffledQuestions();level=0;prize=0;active=true;locked=false;used={fifty:false,audience:false,phone:false,second:false};secondArmed=false;hidden=[];$("start").textContent="Reiniciar concurso";$("start").onclick=()=>{if(confirm("¿Reiniciar el concurso? Perderás el avance actual."))start()};render();$("feedback").textContent="🎬 ¡Se encienden las luces! Que comience el concurso.";tone(660,.18,"triangle");setTimeout(()=>tone(880,.22,"triangle"),180);drawLadder();}
 function safePrize(){return level>=10?prizes[9]:level>=5?prizes[4]:0}
-function choose(i){if(!active||locked||hidden.includes(i))return;locked=true;selected=i;const q=questions[level],buttons=[...$("answers").children];buttons[i].classList.add("selected");setTimeout(()=>{if(i===q.k){buttons[i].classList.remove("selected");buttons[i].classList.add("correct");prize=prizes[level];$("feedback").innerHTML="¡RESPUESTA CORRECTA! <span class='text-amber-300'>"+money(prize)+"</span><br><span class='text-xs text-slate-400 font-normal'>"+q.e+"</span>";if(level===14){finish("win","🏆","¡LO LOGRASTE!","¡Has alcanzado el premio máximo de "+money(prize)+"! Eres el campeón de Llega al Billón.");return}level++;setTimeout(()=>{locked=false;render()},1700)}else{buttons[i].classList.remove("selected");buttons[i].classList.add("wrong");buttons[q.k].classList.add("correct");if(secondArmed){secondArmed=false;used.second=true;$("feedback").textContent="La segunda oportunidad se activó. Elige otra respuesta.";locked=false;updateJokers();return}setTimeout(()=>finish("lose","💔","Fin del concurso","La respuesta correcta era "+q.a[q.k]+". Te llevas "+money(safePrize())+" como premio garantizado."),1400)}},700)}
+function choose(i){if(!active||locked||hidden.includes(i))return;locked=true;selected=i;const q=questions[level],buttons=[...$("answers").children];buttons[i].classList.add("selected");tone(260,.22,"sawtooth",.025);setTimeout(()=>{if(i===q.k){buttons[i].classList.remove("selected");buttons[i].classList.add("correct");prize=prizes[level];$("feedback").innerHTML="¡RESPUESTA CORRECTA! <span class='text-amber-300'>"+money(prize)+"</span><br><span class='text-xs text-slate-400 font-normal'>"+q.e+"</span>";if(level===14){finish("win","🏆","¡LO LOGRASTE!","¡Has alcanzado el premio máximo de "+money(prize)+"! Eres el campeón de Llega al Billón.");return}level++;setTimeout(()=>{locked=false;render()},1700)}else{buttons[i].classList.remove("selected");buttons[i].classList.add("wrong");buttons[q.k].classList.add("correct");tone(145,.45,"triangle",.05);if(secondArmed){secondArmed=false;used.second=true;$("feedback").textContent="La segunda oportunidad se activó. Elige otra respuesta.";locked=false;updateJokers();return}setTimeout(()=>finish("lose","💔","Fin del concurso","La respuesta correcta era "+q.a[q.k]+". Te llevas "+money(safePrize())+" como premio garantizado."),1400)}},700)}
 function finish(type,icon,title,msg){active=false;locked=true;const won=type==="win"?prizes[14]:safePrize();if(won>record){record=won;localStorage.setItem("bill_record",record)}$("currentPrize").textContent=money(won);$("record").textContent=money(record);$("walk").disabled=true;drawLadder();$("modalIcon").textContent=icon;$("modalTitle").textContent=title;$("modalText").textContent=msg;$("modal").classList.remove("hidden");$("modal").classList.add("flex");$("modalBtn").onclick=()=>{$("modal").classList.add("hidden");$("modal").classList.remove("flex");start()};updateJokers();}
 $("walk").onclick=()=>{if(!active)return;finish("walk","💰","¡Te retiras como ganador!","Has decidido retirarte con "+money(prize)+". ¡Buena estrategia!");$("modalText").textContent="Te llevas "+money(prize)+". ¡Buena estrategia!"};
 $("start").onclick=start;
@@ -116,6 +253,6 @@ $("audience").onclick=()=>{if(!active||used.audience)return;used.audience=true;c
 $("phone").onclick=()=>{if(!active||used.phone)return;used.phone=true;const q=questions[level];const hint=q.e;const likely=Math.random()<.8?q.k:[0,1,2,3].filter(i=>i!==q.k)[Math.floor(Math.random()*3)];$("feedback").textContent="Tu amigo dice: «Creo que es "+ "ABCD"[likely]+". "+hint+"»";updateJokers()};
 $("second").onclick=()=>{if(!active||used.second)return;secondArmed=true;$("feedback").textContent="Segunda oportunidad activada: si fallas una vez, podrás elegir de nuevo.";updateJokers()};
 $("walk").disabled=true;drawLadder();
-$("soundBtn").onclick=()=>{$("soundBtn").textContent=audioOn?"🔇":"🔊";audioOn=!audioOn};
+$("soundBtn").onclick=()=>{audioOn=!audioOn;$("soundBtn").textContent=audioOn?"🔊":"🔇";if(audioOn)tone(880,.15,"triangle")};
 </script>
 </body></html>
