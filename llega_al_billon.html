@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#06132e"><title>Llega al Billón | Mini Juegos Marcenaro</title>
+<meta name="theme-color" content="#06132e"><title>¿Quién quiere ser millonario? | Mini Juegos Marcenaro</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#183d79 0,transparent 45%),radial-gradient(ellipse at 95% 40%,#35135c 0,transparent 32%),#050b19;color:#f8fafc;font-family:Inter,system-ui,sans-serif}
@@ -253,24 +253,253 @@ const bank=[
 {c:"Astronomía",d:5,q:"¿Cuál es el límite aproximado de masa de una enana blanca no rotante?",a:["0.4 masas solares","1.4 masas solares","3 masas solares","10 masas solares"],k:1,e:"El límite de Chandrasekhar es aproximadamente 1.4 masas solares."},
 {c:"Lingüística",d:5,q:"¿Qué estudia la morfología en lingüística?",a:["Los sonidos del habla","La estructura interna de las palabras","El significado contextual","El orden de las oraciones"],k:1,e:"La morfología estudia cómo se forman y estructuran las palabras."},
 {c:"Historia",d:5,q:"¿Qué emperador romano promulgó el Edicto de Milán junto con Licinio?",a:["Nerón","Constantino","Trajano","Teodosio"],k:1,e:"Constantino y Licinio acordaron el edicto en 313."},
-{c:"Química",d:5,q:"¿Qué regla describe la distribución de electrones en orbitales degenerados antes de aparearse?",a:["Regla de Hund","Principio de Le Châtelier","Regla de Markovnikov","Ley de Raoult"],k:0,e:"La regla de Hund favorece la ocupación individual de orbitales degenerados con espines paralelos."}
-
+{c:"Química",d:5,q:"¿Qué regla describe la distribución de electrones en orbitales degenerados antes de aparearse?",a:["Regla de Hund","Principio de Le Châtelier","Regla de Markovnikov","Ley de Raoult"],k:0,e:"La regla de Hund favorece la ocupación individual de orbitales degenerados con espines paralelos."},
+{c:"Geografía",d:1,q:"¿Cuál es la capital de Japón?",a:["Tokio", "Estocolmo", "Caracas", "San José"],k:0,e:"Tokio es la capital de Japón."},
+{c:"Geografía",d:1,q:"¿Cuál es la capital de Australia?",a:["Canberra", "Copenhague", "Islamabad", "Ankara"],k:0,e:"Canberra es la capital de Australia."},
+{c:"Geografía",d:1,q:"¿Cuál es la capital de Noruega?",a:["Varsovia", "Bogotá", "Oslo", "Helsinki"],k:2,e:"Oslo es la capital de Noruega."},
+{c:"Geografía",d:1,q:"¿Cuál es la capital de Suecia?",a:["Santo Domingo", "Dakar", "Daca", "Estocolmo"],k:3,e:"Estocolmo es la capital de Suecia."},
+{c:"Geografía",d:1,q:"¿Cuál es la capital de Finlandia?",a:["Dakar", "Viena", "Buenos Aires", "Helsinki"],k:3,e:"Helsinki es la capital de Finlandia."},
+{c:"Geografía",d:1,q:"¿Cuál es la capital de Dinamarca?",a:["Hanói", "Copenhague", "Quito", "Abuya"],k:1,e:"Copenhague es la capital de Dinamarca."},
+{c:"Geografía",d:1,q:"¿Cuál es la capital de Polonia?",a:["Islamabad", "Varsovia", "Copenhague", "La Habana"],k:1,e:"Varsovia es la capital de Polonia."},
+{c:"Geografía",d:1,q:"¿Cuál es la capital de Austria?",a:["Ciudad de Panamá", "Rabat", "Viena", "Montevideo"],k:2,e:"Viena es la capital de Austria."},
+{c:"Geografía",d:1,q:"¿Cuál es la capital de Grecia?",a:["Caracas", "Atenas", "Acra", "Bogotá"],k:1,e:"Atenas es la capital de Grecia."},
+{c:"Geografía",d:2,q:"¿Cuál es la capital de Turquía?",a:["Hanói", "Bogotá", "Ciudad de Guatemala", "Ankara"],k:3,e:"Ankara es la capital de Turquía."},
+{c:"Geografía",d:2,q:"¿Cuál es la capital de Marruecos?",a:["Rabat", "Managua", "Islamabad", "Oslo"],k:0,e:"Rabat es la capital de Marruecos."},
+{c:"Geografía",d:2,q:"¿Cuál es la capital de Argelia?",a:["Tegucigalpa", "Nueva Delhi", "Ciudad de Guatemala", "Argel"],k:3,e:"Argel es la capital de Argelia."},
+{c:"Geografía",d:2,q:"¿Cuál es la capital de Túnez?",a:["Belmopán", "Túnez", "Kuala Lumpur", "Lima"],k:1,e:"Túnez es la capital de Túnez."},
+{c:"Geografía",d:2,q:"¿Cuál es la capital de Kenia?",a:["Nairobi", "Abuya", "Santiago", "Singapur"],k:0,e:"Nairobi es la capital de Kenia."},
+{c:"Geografía",d:2,q:"¿Cuál es la capital de Etiopía?",a:["Hanói", "Nom Pen", "Adís Abeba", "Varsovia"],k:2,e:"Adís Abeba es la capital de Etiopía."},
+{c:"Geografía",d:2,q:"¿Cuál es la capital de Ghana?",a:["Tokio", "Acra", "Puerto Príncipe", "Nairobi"],k:1,e:"Acra es la capital de Ghana."},
+{c:"Geografía",d:2,q:"¿Cuál es la capital de Senegal?",a:["Bogotá", "Belmopán", "Santiago", "Dakar"],k:3,e:"Dakar es la capital de Senegal."},
+{c:"Geografía",d:2,q:"¿Cuál es la capital de Nigeria?",a:["Abuya", "San José", "Puerto Príncipe", "Buenos Aires"],k:0,e:"Abuya es la capital de Nigeria."},
+{c:"Geografía",d:3,q:"¿Cuál es la capital de Perú?",a:["Kuala Lumpur", "Lima", "Viena", "Argel"],k:1,e:"Lima es la capital de Perú."},
+{c:"Geografía",d:3,q:"¿Cuál es la capital de Chile?",a:["Santiago", "Oslo", "Singapur", "Puerto Príncipe"],k:0,e:"Santiago es la capital de Chile."},
+{c:"Geografía",d:3,q:"¿Cuál es la capital de Argentina?",a:["Buenos Aires", "Ankara", "Dakar", "Singapur"],k:0,e:"Buenos Aires es la capital de Argentina."},
+{c:"Geografía",d:3,q:"¿Cuál es la capital de Uruguay?",a:["Bangkok", "San José", "Rabat", "Montevideo"],k:3,e:"Montevideo es la capital de Uruguay."},
+{c:"Geografía",d:3,q:"¿Cuál es la capital de Paraguay?",a:["Canberra", "Acra", "Atenas", "Asunción"],k:3,e:"Asunción es la capital de Paraguay."},
+{c:"Geografía",d:3,q:"¿Cuál es la capital de Ecuador?",a:["Lima", "Canberra", "Quito", "Copenhague"],k:2,e:"Quito es la capital de Ecuador."},
+{c:"Geografía",d:3,q:"¿Cuál es la capital de Colombia?",a:["Bogotá", "Caracas", "Daca", "Argel"],k:0,e:"Bogotá es la capital de Colombia."},
+{c:"Geografía",d:3,q:"¿Cuál es la capital de Venezuela?",a:["Caracas", "Nairobi", "Bogotá", "Tokio"],k:0,e:"Caracas es la capital de Venezuela."},
+{c:"Geografía",d:3,q:"¿Cuál es la capital de Panamá?",a:["Kuala Lumpur", "Nairobi", "Ciudad de Panamá", "Túnez"],k:2,e:"Ciudad de Panamá es la capital de Panamá."},
+{c:"Geografía",d:4,q:"¿Cuál es la capital de Costa Rica?",a:["Abuya", "San José", "Belmopán", "Nom Pen"],k:1,e:"San José es la capital de Costa Rica."},
+{c:"Geografía",d:4,q:"¿Cuál es la capital de Nicaragua?",a:["Managua", "Atenas", "Santo Domingo", "Viena"],k:0,e:"Managua es la capital de Nicaragua."},
+{c:"Geografía",d:4,q:"¿Cuál es la capital de Honduras?",a:["Tegucigalpa", "Asunción", "Helsinki", "Nueva Delhi"],k:0,e:"Tegucigalpa es la capital de Honduras."},
+{c:"Geografía",d:4,q:"¿Cuál es la capital de Guatemala?",a:["Ciudad de Guatemala", "Santo Domingo", "Hanói", "Lima"],k:0,e:"Ciudad de Guatemala es la capital de Guatemala."},
+{c:"Geografía",d:4,q:"¿Cuál es la capital de Belice?",a:["Tokio", "Ciudad de Guatemala", "Viena", "Belmopán"],k:3,e:"Belmopán es la capital de Belice."},
+{c:"Geografía",d:4,q:"¿Cuál es la capital de Cuba?",a:["Helsinki", "La Habana", "Ankara", "Nairobi"],k:1,e:"La Habana es la capital de Cuba."},
+{c:"Geografía",d:4,q:"¿Cuál es la capital de Jamaica?",a:["Islamabad", "Kingston", "Bangkok", "Rabat"],k:1,e:"Kingston es la capital de Jamaica."},
+{c:"Geografía",d:4,q:"¿Cuál es la capital de Haití?",a:["Asunción", "Puerto Príncipe", "Daca", "Kingston"],k:1,e:"Puerto Príncipe es la capital de Haití."},
+{c:"Geografía",d:4,q:"¿Cuál es la capital de República Dominicana?",a:["Atenas", "Montevideo", "Santo Domingo", "Nueva Delhi"],k:2,e:"Santo Domingo es la capital de República Dominicana."},
+{c:"Geografía",d:5,q:"¿Cuál es la capital de India?",a:["Nueva Delhi", "Canberra", "Montevideo", "Estocolmo"],k:0,e:"Nueva Delhi es la capital de India."},
+{c:"Geografía",d:5,q:"¿Cuál es la capital de Pakistán?",a:["Islamabad", "Katmandú", "Singapur", "Copenhague"],k:0,e:"Islamabad es la capital de Pakistán."},
+{c:"Geografía",d:5,q:"¿Cuál es la capital de Bangladés?",a:["Ciudad de Panamá", "Bangkok", "Daca", "San José"],k:2,e:"Daca es la capital de Bangladés."},
+{c:"Geografía",d:5,q:"¿Cuál es la capital de Nepal?",a:["Bogotá", "Nairobi", "Dakar", "Katmandú"],k:3,e:"Katmandú es la capital de Nepal."},
+{c:"Geografía",d:5,q:"¿Cuál es la capital de Vietnam?",a:["Tegucigalpa", "Islamabad", "Kingston", "Hanói"],k:3,e:"Hanói es la capital de Vietnam."},
+{c:"Geografía",d:5,q:"¿Cuál es la capital de Tailandia?",a:["Montevideo", "Adís Abeba", "Bogotá", "Bangkok"],k:3,e:"Bangkok es la capital de Tailandia."},
+{c:"Geografía",d:5,q:"¿Cuál es la capital de Camboya?",a:["Hanói", "Nom Pen", "Canberra", "Viena"],k:1,e:"Nom Pen es la capital de Camboya."},
+{c:"Geografía",d:5,q:"¿Cuál es la capital de Malasia?",a:["Lima", "Ankara", "Kuala Lumpur", "Oslo"],k:2,e:"Kuala Lumpur es la capital de Malasia."},
+{c:"Geografía",d:5,q:"¿Cuál es la capital de Singapur?",a:["Kingston", "Ciudad de Panamá", "Singapur", "Puerto Príncipe"],k:2,e:"Singapur es la capital de Singapur."},
+{c:"Química",d:1,q:"¿Qué elemento químico tiene el símbolo H?",a:["Aluminio", "Galio", "Sodio", "Hidrógeno"],k:3,e:"El símbolo H corresponde al elemento Hidrógeno."},
+{c:"Química",d:1,q:"¿Qué elemento químico tiene el símbolo He?",a:["Kriptón", "Silicio", "Helio", "Itrio"],k:2,e:"El símbolo He corresponde al elemento Helio."},
+{c:"Química",d:1,q:"¿Qué elemento químico tiene el símbolo Li?",a:["Niobio", "Litio", "Sodio", "Yodo"],k:1,e:"El símbolo Li corresponde al elemento Litio."},
+{c:"Química",d:1,q:"¿Qué elemento químico tiene el símbolo Be?",a:["Carbono", "Fósforo", "Berilio", "Galio"],k:2,e:"El símbolo Be corresponde al elemento Berilio."},
+{c:"Química",d:1,q:"¿Qué elemento químico tiene el símbolo B?",a:["Helio", "Silicio", "Azufre", "Boro"],k:3,e:"El símbolo B corresponde al elemento Boro."},
+{c:"Química",d:1,q:"¿Qué elemento químico tiene el símbolo C?",a:["Itrio", "Cromo", "Oxígeno", "Carbono"],k:3,e:"El símbolo C corresponde al elemento Carbono."},
+{c:"Química",d:1,q:"¿Qué elemento químico tiene el símbolo N?",a:["Helio", "Germanio", "Nitrógeno", "Rubidio"],k:2,e:"El símbolo N corresponde al elemento Nitrógeno."},
+{c:"Química",d:1,q:"¿Qué elemento químico tiene el símbolo O?",a:["Niobio", "Oxígeno", "Cloro", "Itrio"],k:1,e:"El símbolo O corresponde al elemento Oxígeno."},
+{c:"Química",d:1,q:"¿Qué elemento químico tiene el símbolo F?",a:["Flúor", "Estaño", "Carbono", "Neón"],k:0,e:"El símbolo F corresponde al elemento Flúor."},
+{c:"Química",d:2,q:"¿Qué elemento químico tiene el símbolo Ne?",a:["Azufre", "Neón", "Galio", "Potasio"],k:1,e:"El símbolo Ne corresponde al elemento Neón."},
+{c:"Química",d:2,q:"¿Qué elemento químico tiene el símbolo Na?",a:["Circonio", "Hierro", "Sodio", "Cloro"],k:2,e:"El símbolo Na corresponde al elemento Sodio."},
+{c:"Química",d:2,q:"¿Qué elemento químico tiene el símbolo Mg?",a:["Arsénico", "Magnesio", "Titanio", "Fósforo"],k:1,e:"El símbolo Mg corresponde al elemento Magnesio."},
+{c:"Química",d:2,q:"¿Qué elemento químico tiene el símbolo Al?",a:["Aluminio", "Germanio", "Itrio", "Estaño"],k:0,e:"El símbolo Al corresponde al elemento Aluminio."},
+{c:"Química",d:2,q:"¿Qué elemento químico tiene el símbolo Si?",a:["Plata", "Silicio", "Potasio", "Helio"],k:1,e:"El símbolo Si corresponde al elemento Silicio."},
+{c:"Química",d:2,q:"¿Qué elemento químico tiene el símbolo P?",a:["Estroncio", "Cloro", "Fósforo", "Nitrógeno"],k:2,e:"El símbolo P corresponde al elemento Fósforo."},
+{c:"Química",d:2,q:"¿Qué elemento químico tiene el símbolo S?",a:["Oxígeno", "Calcio", "Aluminio", "Azufre"],k:3,e:"El símbolo S corresponde al elemento Azufre."},
+{c:"Química",d:2,q:"¿Qué elemento químico tiene el símbolo Cl?",a:["Escandio", "Kriptón", "Cloro", "Circonio"],k:2,e:"El símbolo Cl corresponde al elemento Cloro."},
+{c:"Química",d:2,q:"¿Qué elemento químico tiene el símbolo Ar?",a:["Sodio", "Magnesio", "Azufre", "Argón"],k:3,e:"El símbolo Ar corresponde al elemento Argón."},
+{c:"Química",d:3,q:"¿Qué elemento químico tiene el símbolo K?",a:["Potasio", "Escandio", "Molibdeno", "Magnesio"],k:0,e:"El símbolo K corresponde al elemento Potasio."},
+{c:"Química",d:3,q:"¿Qué elemento químico tiene el símbolo Ca?",a:["Potasio", "Magnesio", "Kriptón", "Calcio"],k:3,e:"El símbolo Ca corresponde al elemento Calcio."},
+{c:"Química",d:3,q:"¿Qué elemento químico tiene el símbolo Sc?",a:["Selenio", "Aluminio", "Azufre", "Escandio"],k:3,e:"El símbolo Sc corresponde al elemento Escandio."},
+{c:"Química",d:3,q:"¿Qué elemento químico tiene el símbolo Ti?",a:["Carbono", "Titanio", "Itrio", "Silicio"],k:1,e:"El símbolo Ti corresponde al elemento Titanio."},
+{c:"Química",d:3,q:"¿Qué elemento químico tiene el símbolo V?",a:["Silicio", "Selenio", "Vanadio", "Circonio"],k:2,e:"El símbolo V corresponde al elemento Vanadio."},
+{c:"Química",d:3,q:"¿Qué elemento químico tiene el símbolo Cr?",a:["Berilio", "Carbono", "Argón", "Cromo"],k:3,e:"El símbolo Cr corresponde al elemento Cromo."},
+{c:"Química",d:3,q:"¿Qué elemento químico tiene el símbolo Mn?",a:["Rubidio", "Hidrógeno", "Manganeso", "Argón"],k:2,e:"El símbolo Mn corresponde al elemento Manganeso."},
+{c:"Química",d:3,q:"¿Qué elemento químico tiene el símbolo Fe?",a:["Circonio", "Hierro", "Azufre", "Fósforo"],k:1,e:"El símbolo Fe corresponde al elemento Hierro."},
+{c:"Química",d:3,q:"¿Qué elemento químico tiene el símbolo Co?",a:["Circonio", "Cobalto", "Berilio", "Estroncio"],k:1,e:"El símbolo Co corresponde al elemento Cobalto."},
+{c:"Química",d:4,q:"¿Qué elemento químico tiene el símbolo Ni?",a:["Litio", "Itrio", "Niobio", "Níquel"],k:3,e:"El símbolo Ni corresponde al elemento Níquel."},
+{c:"Química",d:4,q:"¿Qué elemento químico tiene el símbolo Cu?",a:["Azufre", "Selenio", "Hierro", "Cobre"],k:3,e:"El símbolo Cu corresponde al elemento Cobre."},
+{c:"Química",d:4,q:"¿Qué elemento químico tiene el símbolo Zn?",a:["Zinc", "Argón", "Itrio", "Bromo"],k:0,e:"El símbolo Zn corresponde al elemento Zinc."},
+{c:"Química",d:4,q:"¿Qué elemento químico tiene el símbolo Ga?",a:["Níquel", "Galio", "Bromo", "Argón"],k:1,e:"El símbolo Ga corresponde al elemento Galio."},
+{c:"Química",d:4,q:"¿Qué elemento químico tiene el símbolo Ge?",a:["Cromo", "Selenio", "Germanio", "Escandio"],k:2,e:"El símbolo Ge corresponde al elemento Germanio."},
+{c:"Química",d:4,q:"¿Qué elemento químico tiene el símbolo As?",a:["Cobalto", "Berilio", "Neón", "Arsénico"],k:3,e:"El símbolo As corresponde al elemento Arsénico."},
+{c:"Química",d:4,q:"¿Qué elemento químico tiene el símbolo Se?",a:["Vanadio", "Galio", "Germanio", "Selenio"],k:3,e:"El símbolo Se corresponde al elemento Selenio."},
+{c:"Química",d:4,q:"¿Qué elemento químico tiene el símbolo Br?",a:["Aluminio", "Galio", "Bromo", "Selenio"],k:2,e:"El símbolo Br corresponde al elemento Bromo."},
+{c:"Química",d:4,q:"¿Qué elemento químico tiene el símbolo Kr?",a:["Estaño", "Cromo", "Kriptón", "Molibdeno"],k:2,e:"El símbolo Kr corresponde al elemento Kriptón."},
+{c:"Química",d:5,q:"¿Qué elemento químico tiene el símbolo Rb?",a:["Rubidio", "Níquel", "Selenio", "Estroncio"],k:0,e:"El símbolo Rb corresponde al elemento Rubidio."},
+{c:"Química",d:5,q:"¿Qué elemento químico tiene el símbolo Sr?",a:["Estroncio", "Boro", "Cobalto", "Magnesio"],k:0,e:"El símbolo Sr corresponde al elemento Estroncio."},
+{c:"Química",d:5,q:"¿Qué elemento químico tiene el símbolo Y?",a:["Aluminio", "Itrio", "Manganeso", "Cobre"],k:1,e:"El símbolo Y corresponde al elemento Itrio."},
+{c:"Química",d:5,q:"¿Qué elemento químico tiene el símbolo Zr?",a:["Circonio", "Bromo", "Niobio", "Hidrógeno"],k:0,e:"El símbolo Zr corresponde al elemento Circonio."},
+{c:"Química",d:5,q:"¿Qué elemento químico tiene el símbolo Nb?",a:["Argón", "Helio", "Niobio", "Nitrógeno"],k:2,e:"El símbolo Nb corresponde al elemento Niobio."},
+{c:"Química",d:5,q:"¿Qué elemento químico tiene el símbolo Mo?",a:["Helio", "Estroncio", "Molibdeno", "Selenio"],k:2,e:"El símbolo Mo corresponde al elemento Molibdeno."},
+{c:"Química",d:5,q:"¿Qué elemento químico tiene el símbolo Ag?",a:["Estroncio", "Yodo", "Plata", "Niobio"],k:2,e:"El símbolo Ag corresponde al elemento Plata."},
+{c:"Química",d:5,q:"¿Qué elemento químico tiene el símbolo Sn?",a:["Magnesio", "Helio", "Litio", "Estaño"],k:3,e:"El símbolo Sn corresponde al elemento Estaño."},
+{c:"Química",d:5,q:"¿Qué elemento químico tiene el símbolo I?",a:["Zinc", "Yodo", "Cobre", "Litio"],k:1,e:"El símbolo I corresponde al elemento Yodo."},
+{c:"Economía",d:1,q:"¿Cuál es la moneda oficial de Japón?",a:["yen", "rupia india", "franco suizo", "peso mexicano"],k:0,e:"Yen es la moneda de Japón."},
+{c:"Economía",d:1,q:"¿Cuál es la moneda oficial de Reino Unido?",a:["peso argentino", "corona sueca", "libra esterlina", "rublo"],k:2,e:"Libra esterlina es la moneda de Reino Unido."},
+{c:"Economía",d:1,q:"¿Cuál es la moneda oficial de Suiza?",a:["libra egipcia", "franco suizo", "taka", "forinto"],k:1,e:"Franco suizo es la moneda de Suiza."},
+{c:"Economía",d:1,q:"¿Cuál es la moneda oficial de México?",a:["peso chileno", "peso mexicano", "corona checa", "franco suizo"],k:1,e:"Peso mexicano es la moneda de México."},
+{c:"Economía",d:1,q:"¿Cuál es la moneda oficial de Brasil?",a:["dirham", "peso chileno", "real brasileño", "dólar canadiense"],k:2,e:"Real brasileño es la moneda de Brasil."},
+{c:"Economía",d:1,q:"¿Cuál es la moneda oficial de Argentina?",a:["peso colombiano", "forinto", "peso argentino", "corona noruega"],k:2,e:"Peso argentino es la moneda de Argentina."},
+{c:"Economía",d:1,q:"¿Cuál es la moneda oficial de Chile?",a:["lira turca", "yen", "peso argentino", "peso chileno"],k:3,e:"Peso chileno es la moneda de Chile."},
+{c:"Economía",d:1,q:"¿Cuál es la moneda oficial de Colombia?",a:["rupia nepalesa", "dólar de Singapur", "nuevo séquel", "peso colombiano"],k:3,e:"Peso colombiano es la moneda de Colombia."},
+{c:"Economía",d:1,q:"¿Cuál es la moneda oficial de Perú?",a:["riyal", "dong", "sol", "balboa"],k:2,e:"Sol es la moneda de Perú."},
+{c:"Economía",d:2,q:"¿Cuál es la moneda oficial de Guatemala?",a:["dólar australiano", "rupia nepalesa", "quetzal", "libra esterlina"],k:2,e:"Quetzal es la moneda de Guatemala."},
+{c:"Economía",d:2,q:"¿Cuál es la moneda oficial de Honduras?",a:["libra egipcia", "lempira", "yen", "corona islandesa"],k:1,e:"Lempira es la moneda de Honduras."},
+{c:"Economía",d:2,q:"¿Cuál es la moneda oficial de Nicaragua?",a:["won surcoreano", "córdoba", "dólar neozelandés", "naira"],k:1,e:"Córdoba es la moneda de Nicaragua."},
+{c:"Economía",d:2,q:"¿Cuál es la moneda oficial de Costa Rica?",a:["dólar de Singapur", "franco suizo", "dirham", "colón"],k:3,e:"Colón es la moneda de Costa Rica."},
+{c:"Economía",d:2,q:"¿Cuál es la moneda oficial de Panamá?",a:["balboa", "yuan", "corona sueca", "quetzal"],k:0,e:"Balboa es la moneda de Panamá."},
+{c:"Economía",d:2,q:"¿Cuál es la moneda oficial de India?",a:["rupia india", "corona sueca", "naira", "riyal"],k:0,e:"Rupia india es la moneda de India."},
+{c:"Economía",d:2,q:"¿Cuál es la moneda oficial de China?",a:["rand", "peso filipino", "franco suizo", "yuan"],k:3,e:"Yuan es la moneda de China."},
+{c:"Economía",d:2,q:"¿Cuál es la moneda oficial de Corea del Sur?",a:["taka", "córdoba", "balboa", "won surcoreano"],k:3,e:"Won surcoreano es la moneda de Corea del Sur."},
+{c:"Economía",d:2,q:"¿Cuál es la moneda oficial de Tailandia?",a:["baht", "yuan", "córdoba", "rupia indonesia"],k:0,e:"Baht es la moneda de Tailandia."},
+{c:"Economía",d:3,q:"¿Cuál es la moneda oficial de Vietnam?",a:["lira turca", "córdoba", "peso chileno", "dong"],k:3,e:"Dong es la moneda de Vietnam."},
+{c:"Economía",d:3,q:"¿Cuál es la moneda oficial de Indonesia?",a:["rand", "riyal", "peso filipino", "rupia indonesia"],k:3,e:"Rupia indonesia es la moneda de Indonesia."},
+{c:"Economía",d:3,q:"¿Cuál es la moneda oficial de Turquía?",a:["yuan", "zloty", "lira turca", "rupia india"],k:2,e:"Lira turca es la moneda de Turquía."},
+{c:"Economía",d:3,q:"¿Cuál es la moneda oficial de Rusia?",a:["corona noruega", "yuan", "peso argentino", "rublo"],k:3,e:"Rublo es la moneda de Rusia."},
+{c:"Economía",d:3,q:"¿Cuál es la moneda oficial de Sudáfrica?",a:["yuan", "peso chileno", "dong", "rand"],k:3,e:"Rand es la moneda de Sudáfrica."},
+{c:"Economía",d:3,q:"¿Cuál es la moneda oficial de Nigeria?",a:["corona danesa", "naira", "rand", "rublo"],k:1,e:"Naira es la moneda de Nigeria."},
+{c:"Economía",d:3,q:"¿Cuál es la moneda oficial de Kenia?",a:["zloty", "colón", "real brasileño", "chelín keniano"],k:3,e:"Chelín keniano es la moneda de Kenia."},
+{c:"Economía",d:3,q:"¿Cuál es la moneda oficial de Egipto?",a:["córdoba", "yuan", "libra egipcia", "dólar de Singapur"],k:2,e:"Libra egipcia es la moneda de Egipto."},
+{c:"Economía",d:3,q:"¿Cuál es la moneda oficial de Marruecos?",a:["forinto", "dirham", "franco suizo", "taka"],k:1,e:"Dirham es la moneda de Marruecos."},
+{c:"Economía",d:4,q:"¿Cuál es la moneda oficial de Suecia?",a:["corona islandesa", "libra egipcia", "corona sueca", "naira"],k:2,e:"Corona sueca es la moneda de Suecia."},
+{c:"Economía",d:4,q:"¿Cuál es la moneda oficial de Noruega?",a:["corona noruega", "rupia nepalesa", "rupia india", "dólar neozelandés"],k:0,e:"Corona noruega es la moneda de Noruega."},
+{c:"Economía",d:4,q:"¿Cuál es la moneda oficial de Dinamarca?",a:["corona danesa", "rupia india", "sol", "riyal"],k:0,e:"Corona danesa es la moneda de Dinamarca."},
+{c:"Economía",d:4,q:"¿Cuál es la moneda oficial de Polonia?",a:["corona islandesa", "lempira", "rupia indonesia", "zloty"],k:3,e:"Zloty es la moneda de Polonia."},
+{c:"Economía",d:4,q:"¿Cuál es la moneda oficial de Hungría?",a:["sol", "libra esterlina", "forinto", "chelín keniano"],k:2,e:"Forinto es la moneda de Hungría."},
+{c:"Economía",d:4,q:"¿Cuál es la moneda oficial de República Checa?",a:["rupia india", "baht", "corona checa", "peso colombiano"],k:2,e:"Corona checa es la moneda de República Checa."},
+{c:"Economía",d:4,q:"¿Cuál es la moneda oficial de Israel?",a:["corona islandesa", "nuevo séquel", "peso filipino", "córdoba"],k:1,e:"Nuevo séquel es la moneda de Israel."},
+{c:"Economía",d:4,q:"¿Cuál es la moneda oficial de Arabia Saudita?",a:["rublo", "won surcoreano", "peso mexicano", "riyal"],k:3,e:"Riyal es la moneda de Arabia Saudita."},
+{c:"Economía",d:4,q:"¿Cuál es la moneda oficial de Emiratos Árabes Unidos?",a:["dírham", "corona checa", "franco suizo", "rand"],k:0,e:"Dírham es la moneda de Emiratos Árabes Unidos."},
+{c:"Economía",d:5,q:"¿Cuál es la moneda oficial de Australia?",a:["corona islandesa", "naira", "forinto", "dólar australiano"],k:3,e:"Dólar australiano es la moneda de Australia."},
+{c:"Economía",d:5,q:"¿Cuál es la moneda oficial de Nueva Zelanda?",a:["ringgit", "forinto", "dólar neozelandés", "lempira"],k:2,e:"Dólar neozelandés es la moneda de Nueva Zelanda."},
+{c:"Economía",d:5,q:"¿Cuál es la moneda oficial de Canadá?",a:["dólar canadiense", "peso argentino", "corona sueca", "naira"],k:0,e:"Dólar canadiense es la moneda de Canadá."},
+{c:"Economía",d:5,q:"¿Cuál es la moneda oficial de Singapur?",a:["colón", "peso colombiano", "dólar de Singapur", "quetzal"],k:2,e:"Dólar de singapur es la moneda de Singapur."},
+{c:"Economía",d:5,q:"¿Cuál es la moneda oficial de Malasia?",a:["franco suizo", "peso mexicano", "dólar de Singapur", "ringgit"],k:3,e:"Ringgit es la moneda de Malasia."},
+{c:"Economía",d:5,q:"¿Cuál es la moneda oficial de Filipinas?",a:["peso filipino", "riyal", "rand", "peso chileno"],k:0,e:"Peso filipino es la moneda de Filipinas."},
+{c:"Economía",d:5,q:"¿Cuál es la moneda oficial de Bangladés?",a:["libra esterlina", "taka", "rublo", "forinto"],k:1,e:"Taka es la moneda de Bangladés."},
+{c:"Economía",d:5,q:"¿Cuál es la moneda oficial de Nepal?",a:["corona sueca", "nuevo séquel", "lira turca", "rupia nepalesa"],k:3,e:"Rupia nepalesa es la moneda de Nepal."},
+{c:"Economía",d:5,q:"¿Cuál es la moneda oficial de Islandia?",a:["rupia nepalesa", "chelín keniano", "dirham", "corona islandesa"],k:3,e:"Corona islandesa es la moneda de Islandia."},
+{c:"Literatura",d:1,q:"¿Quién escribió la obra «La metamorfosis»?",a:["León Tolstói", "Franz Kafka", "Camilo José Cela", "Jane Austen"],k:1,e:"«La metamorfosis» es una obra de Franz Kafka."},
+{c:"Literatura",d:1,q:"¿Quién escribió la obra «Orgullo y prejuicio»?",a:["Juan Ramón Jiménez", "Benito Pérez Galdós", "Julio Cortázar", "Jane Austen"],k:3,e:"«Orgullo y prejuicio» es una obra de Jane Austen."},
+{c:"Literatura",d:1,q:"¿Quién escribió la obra «1984»?",a:["Anónimo", "George Orwell", "Juan Rulfo", "Tirso de Molina"],k:1,e:"«1984» es una obra de George Orwell."},
+{c:"Literatura",d:1,q:"¿Quién escribió la obra «Fahrenheit 451»?",a:["Jonathan Swift", "Nathaniel Hawthorne", "Ray Bradbury", "George Orwell"],k:2,e:"«Fahrenheit 451» es una obra de Ray Bradbury."},
+{c:"Literatura",d:1,q:"¿Quién escribió la obra «El principito»?",a:["Antoine de Saint-Exupéry", "Daniel Defoe", "Isabel Allende", "Herman Melville"],k:0,e:"«El principito» es una obra de Antoine de Saint-Exupéry."},
+{c:"Literatura",d:1,q:"¿Quién escribió la obra «La Odisea»?",a:["Jonathan Swift", "Homero", "Juan Rulfo", "Anónimo"],k:1,e:"«La Odisea» es una obra de Homero."},
+{c:"Literatura",d:1,q:"¿Quién escribió la obra «La Ilíada»?",a:["Daniel Defoe", "Tirso de Molina", "Homero", "Gabriel García Márquez"],k:2,e:"«La Ilíada» es una obra de Homero."},
+{c:"Literatura",d:1,q:"¿Quién escribió la obra «Drácula»?",a:["Benito Pérez Galdós", "Leopoldo Alas Clarín", "Bram Stoker", "Gustave Flaubert"],k:2,e:"«Drácula» es una obra de Bram Stoker."},
+{c:"Literatura",d:1,q:"¿Quién escribió la obra «Frankenstein»?",a:["Julio Cortázar", "Dante Alighieri", "William Shakespeare", "Mary Shelley"],k:3,e:"«Frankenstein» es una obra de Mary Shelley."},
+{c:"Literatura",d:2,q:"¿Quién escribió la obra «Moby-Dick»?",a:["Herman Melville", "Franz Kafka", "Gustave Flaubert", "Antoine de Saint-Exupéry"],k:0,e:"«Moby-Dick» es una obra de Herman Melville."},
+{c:"Literatura",d:2,q:"¿Quién escribió la obra «Hamlet»?",a:["Daniel Defoe", "William Shakespeare", "Pedro Calderón de la Barca", "Antoine de Saint-Exupéry"],k:1,e:"«Hamlet» es una obra de William Shakespeare."},
+{c:"Literatura",d:2,q:"¿Quién escribió la obra «Macbeth»?",a:["Gabriel García Márquez", "Antoine de Saint-Exupéry", "William Shakespeare", "F. Scott Fitzgerald"],k:2,e:"«Macbeth» es una obra de William Shakespeare."},
+{c:"Literatura",d:2,q:"¿Quién escribió la obra «La divina comedia»?",a:["Herman Melville", "Ernesto Sabato", "Ernesto Sabato", "Dante Alighieri"],k:3,e:"«La divina comedia» es una obra de Dante Alighieri."},
+{c:"Literatura",d:2,q:"¿Quién escribió la obra «Los viajes de Gulliver»?",a:["William Shakespeare", "Pedro Calderón de la Barca", "Jonathan Swift", "Ernesto Sabato"],k:2,e:"«Los viajes de Gulliver» es una obra de Jonathan Swift."},
+{c:"Literatura",d:2,q:"¿Quién escribió la obra «Robinson Crusoe»?",a:["Dante Alighieri", "Bram Stoker", "Daniel Defoe", "Mario Vargas Llosa"],k:2,e:"«Robinson Crusoe» es una obra de Daniel Defoe."},
+{c:"Literatura",d:2,q:"¿Quién escribió la obra «El retrato de Dorian Gray»?",a:["Juan Rulfo", "León Tolstói", "Franz Kafka", "Oscar Wilde"],k:3,e:"«El retrato de Dorian Gray» es una obra de Oscar Wilde."},
+{c:"Literatura",d:2,q:"¿Quién escribió la obra «La letra escarlata»?",a:["Fiódor Dostoyevski", "Nathaniel Hawthorne", "Franz Kafka", "Jane Austen"],k:1,e:"«La letra escarlata» es una obra de Nathaniel Hawthorne."},
+{c:"Literatura",d:2,q:"¿Quién escribió la obra «El viejo y el mar»?",a:["Albert Camus", "Jane Austen", "Mario Vargas Llosa", "Ernest Hemingway"],k:3,e:"«El viejo y el mar» es una obra de Ernest Hemingway."},
+{c:"Literatura",d:3,q:"¿Quién escribió la obra «El gran Gatsby»?",a:["Mario Vargas Llosa", "F. Scott Fitzgerald", "Ernesto Sabato", "Ray Bradbury"],k:1,e:"«El gran Gatsby» es una obra de F. Scott Fitzgerald."},
+{c:"Literatura",d:3,q:"¿Quién escribió la obra «Ulises»?",a:["Tirso de Molina", "James Joyce", "William Shakespeare", "George Orwell"],k:1,e:"«Ulises» es una obra de James Joyce."},
+{c:"Literatura",d:3,q:"¿Quién escribió la obra «Madame Bovary»?",a:["Gabriel García Márquez", "Benito Pérez Galdós", "Gustave Flaubert", "Leopoldo Alas Clarín"],k:2,e:"«Madame Bovary» es una obra de Gustave Flaubert."},
+{c:"Literatura",d:3,q:"¿Quién escribió la obra «Los hermanos Karamázov»?",a:["Ernest Hemingway", "Julio Cortázar", "Fiódor Dostoyevski", "Mary Shelley"],k:2,e:"«Los hermanos Karamázov» es una obra de Fiódor Dostoyevski."},
+{c:"Literatura",d:3,q:"¿Quién escribió la obra «Ana Karenina»?",a:["Isabel Allende", "Herman Melville", "León Tolstói", "Antoine de Saint-Exupéry"],k:2,e:"«Ana Karenina» es una obra de León Tolstói."},
+{c:"Literatura",d:3,q:"¿Quién escribió la obra «Guerra y paz»?",a:["Benito Pérez Galdós", "Bram Stoker", "León Tolstói", "Mary Shelley"],k:2,e:"«Guerra y paz» es una obra de León Tolstói."},
+{c:"Literatura",d:3,q:"¿Quién escribió la obra «El extranjero»?",a:["William Shakespeare", "Juan Ramón Jiménez", "Camilo José Cela", "Albert Camus"],k:3,e:"«El extranjero» es una obra de Albert Camus."},
+{c:"Literatura",d:3,q:"¿Quién escribió la obra «La peste»?",a:["Pedro Calderón de la Barca", "Albert Camus", "Mary Shelley", "Anónimo"],k:1,e:"«La peste» es una obra de Albert Camus."},
+{c:"Literatura",d:3,q:"¿Quién escribió la obra «Rayuela»?",a:["Homero", "Jorge Luis Borges", "Julio Cortázar", "James Joyce"],k:2,e:"«Rayuela» es una obra de Julio Cortázar."},
+{c:"Literatura",d:4,q:"¿Quién escribió la obra «Pedro Páramo»?",a:["Gabriel García Márquez", "Ray Bradbury", "Juan Rulfo", "Lope de Vega"],k:2,e:"«Pedro Páramo» es una obra de Juan Rulfo."},
+{c:"Literatura",d:4,q:"¿Quién escribió la obra «La casa de los espíritus»?",a:["Ernesto Sabato", "Gustave Flaubert", "Leopoldo Alas Clarín", "Isabel Allende"],k:3,e:"«La casa de los espíritus» es una obra de Isabel Allende."},
+{c:"Literatura",d:4,q:"¿Quién escribió la obra «El amor en los tiempos del cólera»?",a:["James Joyce", "Leopoldo Alas Clarín", "Gabriel García Márquez", "Jorge Luis Borges"],k:2,e:"«El amor en los tiempos del cólera» es una obra de Gabriel García Márquez."},
+{c:"Literatura",d:4,q:"¿Quién escribió la obra «La ciudad y los perros»?",a:["Mario Vargas Llosa", "Antoine de Saint-Exupéry", "Ray Bradbury", "Miguel de Unamuno"],k:0,e:"«La ciudad y los perros» es una obra de Mario Vargas Llosa."},
+{c:"Literatura",d:4,q:"¿Quién escribió la obra «Ficciones»?",a:["William Shakespeare", "Gustave Flaubert", "Oscar Wilde", "Jorge Luis Borges"],k:3,e:"«Ficciones» es una obra de Jorge Luis Borges."},
+{c:"Literatura",d:4,q:"¿Quién escribió la obra «Platero y yo»?",a:["Oscar Wilde", "Lope de Vega", "Anónimo", "Juan Ramón Jiménez"],k:3,e:"«Platero y yo» es una obra de Juan Ramón Jiménez."},
+{c:"Literatura",d:4,q:"¿Quién escribió la obra «La Regenta»?",a:["Anónimo", "Jonathan Swift", "León Tolstói", "Leopoldo Alas Clarín"],k:3,e:"«La Regenta» es una obra de Leopoldo Alas Clarín."},
+{c:"Literatura",d:4,q:"¿Quién escribió la obra «Fuenteovejuna»?",a:["Anónimo", "Lope de Vega", "Oscar Wilde", "Albert Camus"],k:1,e:"«Fuenteovejuna» es una obra de Lope de Vega."},
+{c:"Literatura",d:4,q:"¿Quién escribió la obra «El burlador de Sevilla»?",a:["Tirso de Molina", "Franz Kafka", "Herman Melville", "Isabel Allende"],k:0,e:"«El burlador de Sevilla» es una obra de Tirso de Molina."},
+{c:"Literatura",d:5,q:"¿Quién escribió la obra «El cantar de mio Cid»?",a:["Franz Kafka", "Dante Alighieri", "Anónimo", "Lope de Vega"],k:2,e:"«El cantar de mio Cid» es una obra de Anónimo."},
+{c:"Literatura",d:5,q:"¿Quién escribió la obra «La vida es sueño»?",a:["Jorge Luis Borges", "Dante Alighieri", "Leopoldo Alas Clarín", "Pedro Calderón de la Barca"],k:3,e:"«La vida es sueño» es una obra de Pedro Calderón de la Barca."},
+{c:"Literatura",d:5,q:"¿Quién escribió la obra «El lazarillo de Tormes»?",a:["Anónimo", "Bram Stoker", "Ernest Hemingway", "Julio Cortázar"],k:0,e:"«El lazarillo de Tormes» es una obra de Anónimo."},
+{c:"Literatura",d:5,q:"¿Quién escribió la obra «La colmena»?",a:["Mary Shelley", "Herman Melville", "Benito Pérez Galdós", "Camilo José Cela"],k:3,e:"«La colmena» es una obra de Camilo José Cela."},
+{c:"Literatura",d:5,q:"¿Quién escribió la obra «Niebla»?",a:["Albert Camus", "Anónimo", "Homero", "Miguel de Unamuno"],k:3,e:"«Niebla» es una obra de Miguel de Unamuno."},
+{c:"Literatura",d:5,q:"¿Quién escribió la obra «Fortunata y Jacinta»?",a:["James Joyce", "Pedro Calderón de la Barca", "Anónimo", "Benito Pérez Galdós"],k:3,e:"«Fortunata y Jacinta» es una obra de Benito Pérez Galdós."},
+{c:"Literatura",d:5,q:"¿Quién escribió la obra «El túnel»?",a:["Pedro Calderón de la Barca", "Bram Stoker", "Ernesto Sabato", "Jonathan Swift"],k:2,e:"«El túnel» es una obra de Ernesto Sabato."},
+{c:"Literatura",d:5,q:"¿Quién escribió la obra «Sobre héroes y tumbas»?",a:["Dante Alighieri", "William Shakespeare", "Ernesto Sabato", "Jorge Luis Borges"],k:2,e:"«Sobre héroes y tumbas» es una obra de Ernesto Sabato."},
+{c:"Literatura",d:5,q:"¿Quién escribió la obra «Doña Bárbara»?",a:["Albert Camus", "F. Scott Fitzgerald", "Homero", "Rómulo Gallegos"],k:3,e:"«Doña Bárbara» es una obra de Rómulo Gallegos."},
+{c:"Ciencia",d:1,q:"¿Qué órgano del cuerpo humano produce la insulina?",a:["Páncreas", "Riñón", "Bazo", "Hígado"],k:0,e:"El páncreas produce insulina en las células beta."},
+{c:"Ciencia",d:1,q:"¿Qué gas es esencial para la respiración celular aeróbica?",a:["Helio", "Metano", "Oxígeno", "Nitrógeno"],k:2,e:"El oxígeno participa en la producción eficiente de ATP."},
+{c:"Ciencia",d:1,q:"¿Qué estructura celular contiene la mayor parte del ADN?",a:["Núcleo", "Ribosoma", "Membrana", "Citoplasma"],k:0,e:"En células eucariotas, la mayor parte del ADN está en el núcleo."},
+{c:"Ciencia",d:1,q:"¿Qué vitamina es necesaria para la coagulación normal?",a:["Vitamina C", "Vitamina B1", "Vitamina K", "Vitamina D"],k:2,e:"La vitamina K interviene en la activación de varios factores de coagulación."},
+{c:"Ciencia",d:1,q:"¿Qué instrumento registra los terremotos?",a:["Sismógrafo", "Higrómetro", "Barómetro", "Anemómetro"],k:0,e:"El sismógrafo registra los movimientos del suelo."},
+{c:"Ciencia",d:1,q:"¿Cuál es la capa más externa de la Tierra?",a:["Núcleo externo", "Núcleo interno", "Corteza", "Manto inferior"],k:2,e:"La corteza es la capa sólida superficial del planeta."},
+{c:"Ciencia",d:1,q:"¿Qué partícula subatómica tiene carga negativa?",a:["Electrón", "Positrón", "Protón", "Neutrón"],k:0,e:"El electrón posee carga eléctrica negativa."},
+{c:"Ciencia",d:1,q:"¿Qué científico propuso la selección natural?",a:["Robert Koch", "Louis Pasteur", "Charles Darwin", "Gregor Mendel"],k:2,e:"Darwin explicó la evolución por selección natural."},
+{c:"Ciencia",d:1,q:"¿Qué proceso convierte vapor de agua en líquido?",a:["Evaporación", "Condensación", "Sublimación", "Fusión"],k:1,e:"La condensación ocurre cuando el vapor pasa a estado líquido."},
+{c:"Ciencia",d:2,q:"¿Qué tipo de sangre se considera donante universal de glóbulos rojos?",a:["B negativo", "A positivo", "O negativo", "AB positivo"],k:2,e:"O negativo carece de los antígenos A, B y Rh D."},
+{c:"Ciencia",d:2,q:"¿Qué parte del ojo regula la cantidad de luz que entra?",a:["Iris", "Retina", "Córnea", "Cristalino"],k:0,e:"El iris modifica el diámetro de la pupila."},
+{c:"Ciencia",d:2,q:"¿Qué planeta es famoso por sus anillos visibles?",a:["Marte", "Saturno", "Venus", "Mercurio"],k:1,e:"Saturno posee un sistema extenso de anillos."},
+{c:"Ciencia",d:2,q:"¿Qué metal es líquido a temperatura ambiente?",a:["Cobre", "Aluminio", "Hierro", "Mercurio"],k:3,e:"El mercurio es líquido a temperatura ambiente estándar."},
+{c:"Ciencia",d:2,q:"¿Qué unidad mide la frecuencia?",a:["Pascal", "Newton", "Hertz", "Joule"],k:2,e:"La frecuencia se mide en hertz o hercios."},
+{c:"Ciencia",d:2,q:"¿Qué fuerza mantiene a los planetas en órbita alrededor del Sol?",a:["Fuerza nuclear", "Gravedad", "Fricción", "Empuje magnético"],k:1,e:"La gravedad del Sol mantiene ligados a los planetas."},
+{c:"Ciencia",d:2,q:"¿Qué estructura de la planta absorbe principalmente agua del suelo?",a:["Frutos", "Raíces", "Hojas", "Flores"],k:1,e:"Las raíces absorben agua y minerales del suelo."},
+{c:"Ciencia",d:2,q:"¿Qué animal es un anfibio?",a:["Pingüino", "Salamandra", "Murciélago", "Tortuga"],k:1,e:"Las salamandras pertenecen a los anfibios."},
+{c:"Ciencia",d:2,q:"¿Qué molécula es la principal fuente inmediata de energía celular?",a:["Colesterol", "ADN", "ARN", "ATP"],k:3,e:"El ATP transfiere energía utilizable en las células."},
+{c:"Ciencia",d:3,q:"¿Qué escala se utiliza para medir la acidez?",a:["Celsius", "Richter", "pH", "Beaufort"],k:2,e:"El pH expresa la acidez o alcalinidad de una disolución."},
+{c:"Ciencia",d:3,q:"¿Qué científico descubrió la penicilina?",a:["Joseph Lister", "Jonas Salk", "Alexander Fleming", "Edward Jenner"],k:2,e:"Fleming observó el efecto antibacteriano del moho en 1928."},
+{c:"Ciencia",d:3,q:"¿Cuál es el hueso más largo del cuerpo humano?",a:["Radio", "Fémur", "Tibia", "Húmero"],k:1,e:"El fémur se encuentra en el muslo."},
+{c:"Ciencia",d:3,q:"¿Qué órgano filtra la sangre y produce orina?",a:["Páncreas", "Estómago", "Pulmón", "Riñón"],k:3,e:"Los riñones filtran la sangre y forman la orina."},
+{c:"Ciencia",d:3,q:"¿Qué tipo de roca se forma al enfriarse el magma?",a:["Orgánica", "Ígnea", "Metamórfica", "Sedimentaria"],k:1,e:"Las rocas ígneas cristalizan al enfriarse el material fundido."},
+{c:"Ciencia",d:3,q:"¿Qué planeta está más cerca del Sol?",a:["Tierra", "Marte", "Mercurio", "Venus"],k:2,e:"Mercurio es el primer planeta del sistema solar."},
+{c:"Ciencia",d:3,q:"¿Qué fenómeno explica la separación de la luz blanca en colores?",a:["Convección", "Dispersión", "Difracción", "Conducción"],k:1,e:"La dispersión separa componentes según su longitud de onda."},
+{c:"Ciencia",d:3,q:"¿Qué parte de la atmósfera contiene la capa de ozono?",a:["Mesosfera", "Exosfera", "Estratosfera", "Troposfera"],k:2,e:"La mayor concentración de ozono se encuentra en la estratosfera."},
+{c:"Ciencia",d:3,q:"¿Qué animal tiene tres corazones?",a:["Cocodrilo", "Tiburón", "Pulpo", "Delfín"],k:2,e:"Los pulpos tienen tres corazones: dos branquiales y uno sistémico."},
+{c:"Ciencia",d:4,q:"¿Qué científico formuló las leyes del movimiento clásico?",a:["Michael Faraday", "Albert Einstein", "Isaac Newton", "Niels Bohr"],k:2,e:"Newton formuló las tres leyes del movimiento."},
+{c:"Ciencia",d:4,q:"¿Qué proceso celular produce dos células hijas genéticamente similares?",a:["Fotosíntesis", "Meiosis", "Mitosis", "Fecundación"],k:2,e:"La mitosis distribuye los cromosomas duplicados en dos núcleos."},
+{c:"Ciencia",d:4,q:"¿Qué mineral es la principal fuente de hierro en la sangre?",a:["Insulina", "Queratina", "Melanina", "Hemoglobina"],k:3,e:"La hemoglobina contiene hierro y transporta oxígeno."},
+{c:"Ciencia",d:4,q:"¿Qué gas noble se usa comúnmente en letreros luminosos rojos?",a:["Neón", "Argón", "Helio", "Xenón"],k:0,e:"El neón emite un brillo rojo-anaranjado en tubos de descarga."},
+{c:"Ciencia",d:4,q:"¿Qué fenómeno causa las mareas principalmente?",a:["Atracción gravitatoria de la Luna", "Viento solar", "Campo magnético terrestre", "Rotación de Marte"],k:0,e:"La gravedad lunar es el principal factor de las mareas."},
+{c:"Ciencia",d:4,q:"¿Qué instrumento mide la presión atmosférica?",a:["Termómetro", "Barómetro", "Pluviómetro", "Anemómetro"],k:1,e:"El barómetro mide la presión del aire."},
+{c:"Ciencia",d:4,q:"¿Qué parte de la célula sintetiza proteínas?",a:["Centriolo", "Vacuola", "Ribosoma", "Lisosoma"],k:2,e:"Los ribosomas traducen el ARN mensajero en proteínas."},
+{c:"Ciencia",d:4,q:"¿Qué planeta tiene la Gran Mancha Roja?",a:["Urano", "Júpiter", "Saturno", "Neptuno"],k:1,e:"La Gran Mancha Roja es una enorme tormenta en Júpiter."},
+{c:"Ciencia",d:4,q:"¿Qué elemento químico constituye la base de la química orgánica?",a:["Sodio", "Neón", "Carbono", "Calcio"],k:2,e:"Los compuestos orgánicos se basan principalmente en carbono."},
+{c:"Ciencia",d:5,q:"¿Qué nombre recibe el cambio directo de sólido a gas?",a:["Evaporación", "Sublimación", "Solidificación", "Condensación"],k:1,e:"La sublimación evita la fase líquida."},
+{c:"Ciencia",d:5,q:"¿Qué células sanguíneas participan principalmente en la defensa inmunitaria?",a:["Plaquetas", "Eritrocitos", "Adipocitos", "Leucocitos"],k:3,e:"Los leucocitos son glóbulos blancos que participan en la inmunidad."},
+{c:"Ciencia",d:5,q:"¿Qué tipo de energía posee un objeto debido a su movimiento?",a:["Química", "Potencial", "Cinética", "Nuclear"],k:2,e:"La energía cinética depende del movimiento."},
+{c:"Ciencia",d:5,q:"¿Qué órgano controla y coordina el sistema nervioso?",a:["Bazo", "Cerebro", "Vesícula", "Páncreas"],k:1,e:"El cerebro integra y coordina numerosas funciones."},
+{c:"Ciencia",d:5,q:"¿Qué proceso utilizan las plantas para fabricar azúcares con luz?",a:["Fotosíntesis", "Digestión", "Fermentación", "Respiración"],k:0,e:"La fotosíntesis convierte energía luminosa en energía química."},
+{c:"Ciencia",d:5,q:"¿Qué escala clasifica la dureza de los minerales?",a:["Beaufort", "Mercalli", "Mohs", "Fahrenheit"],k:2,e:"La escala de Mohs compara la resistencia al rayado."},
+{c:"Ciencia",d:5,q:"¿Qué partícula del núcleo atómico no tiene carga eléctrica?",a:["Electrón", "Neutrón", "Positrón", "Protón"],k:1,e:"El neutrón es eléctricamente neutro."},
+{c:"Ciencia",d:5,q:"¿Qué científico es asociado con la teoría de la relatividad?",a:["Galileo Galilei", "Dmitri Mendeléyev", "Albert Einstein", "James Watt"],k:2,e:"Einstein desarrolló las teorías especial y general de la relatividad."},
+{c:"Ciencia",d:5,q:"¿Qué estructura conecta los músculos con los huesos?",a:["Ligamento", "Nervio", "Cartílago", "Tendón"],k:3,e:"Los tendones unen músculo y hueso."}
 ];
 const $=id=>document.getElementById(id);let level=0,active=false,locked=false,used={fifty:false,audience:false,phone:false,second:false},secondArmed=false,hidden=[],selected=-1,record=Number(localStorage.getItem("bill_record")||0),prize=0,wrongAnswer=false,audioOn=true;
 $("record").textContent=money(record);
 function money(n){return "$"+Number(n).toLocaleString("en-US")}
 function shuffleArray(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function shuffledQuestions(){
- const key="bill_recent_questions";
+ const key="bill_used_questions_v2";
  let recent=[];try{recent=JSON.parse(localStorage.getItem(key)||"[]")}catch{}
  const chosen=[];
  for(let d=1;d<=5;d++){
-   let pool=shuffleArray(bank.filter(x=>x.d===d&&!recent.includes(x.q)));
-   if(pool.length<3)pool=shuffleArray(bank.filter(x=>x.d===d));
+   const pool=shuffleArray(bank.filter(x=>x.d===d&&!recent.includes(x.q)));
+   if(pool.length<3){
+     // Solo reinicia el ciclo cuando ya no quedan suficientes preguntas inéditas de ese nivel.
+     const usedInLevel=new Set(recent);
+     const recycled=shuffleArray(bank.filter(x=>x.d===d&&usedInLevel.has(x.q)));
+     pool.push(...recycled);
+   }
    chosen.push(...pool.slice(0,3));
  }
  const fresh=chosen.map(x=>x.q);
- localStorage.setItem(key,JSON.stringify([...recent,...fresh].slice(-45)));
+ localStorage.setItem(key,JSON.stringify([...recent,...fresh].slice(-300)));
  return shuffleDifficultyOrder(chosen);
 }
 function shuffleDifficultyOrder(items){
@@ -306,7 +535,7 @@ function render(){
  $("feedback").textContent="";
  $("answers").innerHTML=q.a.map((a,i)=>`<button type="button" class="answer" data-i="${i}" aria-pressed="false"><span class="letter">${"ABCD"[i]}:</span><span>${a}</span></button>`).join("");
  [...$("answers").children].forEach(b=>b.onclick=()=>choose(Number(b.dataset.i)));
- $("confirmAnswer").disabled=true;$("confirmAnswer").textContent="¿Es tu respuesta definitiva?";$("walk").disabled=false;
+ $("confirmAnswer").disabled=true;$("confirmAnswer").textContent="SÍ, ES DEFINITIVA";$("walk").disabled=false;
  drawLadder();updateJokers();
 }
 function updateJokers(){["fifty","audience","phone","second"].forEach(id=>{$(id).disabled=!active||used[id]||locked});$("confirmAnswer").disabled=!active||locked||selected<0;}
@@ -329,18 +558,12 @@ function choose(i){
 }
 function askFinalConfirmation(){
  if(!active||locked||selected<0)return;
- const q=questions[level];
- $("finalConfirmText").textContent="Has elegido "+ "ABCD"[selected]+": "+q.a[selected]+". ¿Quieres bloquear esta respuesta?";
- $("finalConfirm").classList.remove("hidden");$("finalConfirm").classList.add("flex");
+ // El botón principal ya representa el SÍ definitivo: confirma directamente.
  suspense();tone(660,.3,"triangle",.045);
+ lockFinalAnswer();
 }
-function cancelFinalConfirmation(){
- $("finalConfirm").classList.add("hidden");$("finalConfirm").classList.remove("flex");
- selected=-1;[...$("answers").children].forEach(b=>{b.classList.remove("selected");b.setAttribute("aria-pressed","false")});
- $("confirmAnswer").disabled=true;$("feedback").textContent="Puedes seleccionar una respuesta nueva.";
-}
+function cancelFinalConfirmation(){ return; }
 function lockFinalAnswer(){
- $("finalConfirm").classList.add("hidden");$("finalConfirm").classList.remove("flex");
  if(!active||selected<0||locked)return;
  const q=questions[level],i=selected,buttons=[...$("answers").children];
  if(!q||!Array.isArray(q.a)||q.a.length!==4||!Number.isInteger(q.k)||q.k<0||q.k>3){finish("error","⚠️","Pregunta inválida","Se detectó un problema en esta pregunta.");return}
@@ -368,9 +591,8 @@ function lockFinalAnswer(){
   }
  },1150);
 }
+$("confirmAnswer").textContent="SÍ, ES DEFINITIVA";
 $("confirmAnswer").onclick=askFinalConfirmation;
-$("confirmYes").onclick=lockFinalAnswer;
-$("confirmNo").onclick=cancelFinalConfirmation;
 function finish(type,icon,title,msg){active=false;locked=true;selected=-1;$("confirmAnswer").disabled=true;const won=type==="win"?prizes[14]:safePrize();if(won>record){record=won;localStorage.setItem("bill_record",record)}$("currentPrize").textContent=money(won);$("record").textContent=money(record);$("walk").disabled=true;drawLadder();$("modalIcon").textContent=icon;$("modalTitle").textContent=title;$("modalText").textContent=msg;$("modal").classList.remove("hidden");$("modal").classList.add("flex");$("modalBtn").onclick=()=>{$("modal").classList.add("hidden");$("modal").classList.remove("flex");start()};updateJokers();}
 $("walk").onclick=()=>{if(!active)return;finish("walk","💰","¡Te retiras como ganador!","Has decidido retirarte con "+money(prize)+". ¡Buena estrategia!");$("modalText").textContent="Te llevas "+money(prize)+". ¡Buena estrategia!"};
 $("start").onclick=start;
