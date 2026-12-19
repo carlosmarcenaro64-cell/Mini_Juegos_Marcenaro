@@ -10,6 +10,7 @@
 .gold{color:#ffd76a;text-shadow:0 0 20px #f6b93655}.stage{background:radial-gradient(ellipse at 50% 0%,#164b83 0,transparent 62%),linear-gradient(160deg,#081a3b,#050b1b)}
 .answer{background:linear-gradient(100deg,#122b55,#0b1a38);border:1px solid #5281bd88;border-radius:14px;text-align:left;min-height:58px;padding:12px;display:flex;align-items:center;gap:10px;font-weight:700;transition:.2s}
 .answer:hover:not(:disabled){border-color:#ffd76a;transform:translateY(-2px);background:#193b69}.answer.selected{border-color:#ffc94a;background:linear-gradient(100deg,#68471c,#302b28)}.answer.correct{border-color:#34d399;background:#064e3b}.answer.wrong{border-color:#fb7185;background:#571b30}.answer:disabled{cursor:default;opacity:.9}
+.answer.eliminated{display:none!important;visibility:hidden!important;pointer-events:none!important}
 .letter{color:#f8c84c;font-weight:900}.btn{border:1px solid #ffffff24;background:#ffffff0b;border-radius:13px;padding:11px 13px;font-weight:800;transition:.18s}.btn:active{transform:scale(.96)}.btn:disabled{opacity:.35;cursor:not-allowed}.joker{border-color:#d6ae4b66;background:linear-gradient(145deg,#352b18,#171d2c)}.ladder-row{border:1px solid #ffffff0c;background:#0c1b36;border-radius:9px;padding:7px 10px;display:flex;align-items:center;gap:8px;font-size:12px}.ladder-row.current{border-color:#ffd76a;background:linear-gradient(90deg,#60451a,#1a2b49);box-shadow:0 0 18px #eab84b35;color:#ffe49a}.ladder-row.safe{border-color:#2e9b79}.ladder-row.passed{color:#86efac}.pulse{animation:pulse 1.8s infinite}@keyframes pulse{50%{box-shadow:0 0 25px #eab84b55}}@keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}.pop{animation:pop .35s ease both}.modal{background:#020617dc;backdrop-filter:blur(12px)}.timerbar{height:5px;background:#ffffff14;border-radius:99px;overflow:hidden}.timerbar>i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#facc15,#fb7185);width:100%;transition:width .3s}
 @media(max-width:640px){.answer{min-height:54px;padding:10px;font-size:13px}.game-layout{grid-template-columns:1fr!important}.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.ladder-row{padding:6px;font-size:10px}.ladder-row span:last-child{font-size:10px}}
 
@@ -533,7 +534,7 @@ function render(){
  $("category").textContent=q.c.toUpperCase();$("difficulty").textContent="NIVEL "+q.d+" • "+["","FÁCIL","INTERMEDIO","AVANZADO","DIFÍCIL","EXPERTO"][q.d];
  $("question").textContent=q.q;$("question").classList.remove("question-reveal");void $("question").offsetWidth;$("question").classList.add("question-reveal");
  $("feedback").textContent="";
- $("answers").innerHTML=q.a.map((a,i)=>`<button type="button" class="answer" data-i="${i}" aria-pressed="false"><span class="letter">${"ABCD"[i]}:</span><span>${a}</span></button>`).join("");
+ $("answers").innerHTML=q.a.map((a,i)=>`<button type="button" class="answer" data-i="${i}" aria-pressed="false" aria-hidden="false"><span class="letter">${"ABCD"[i]}:</span><span>${a}</span></button>`).join("");
  [...$("answers").children].forEach(b=>b.onclick=()=>choose(Number(b.dataset.i)));
  $("confirmAnswer").disabled=true;$("confirmAnswer").textContent="SÍ, ES DEFINITIVA";$("walk").disabled=false;
  drawLadder();updateJokers();
@@ -596,7 +597,28 @@ $("confirmAnswer").onclick=askFinalConfirmation;
 function finish(type,icon,title,msg){active=false;locked=true;selected=-1;$("confirmAnswer").disabled=true;const won=type==="win"?prizes[14]:safePrize();if(won>record){record=won;localStorage.setItem("bill_record",record)}$("currentPrize").textContent=money(won);$("record").textContent=money(record);$("walk").disabled=true;drawLadder();$("modalIcon").textContent=icon;$("modalTitle").textContent=title;$("modalText").textContent=msg;$("modal").classList.remove("hidden");$("modal").classList.add("flex");$("modalBtn").onclick=()=>{$("modal").classList.add("hidden");$("modal").classList.remove("flex");start()};updateJokers();}
 $("walk").onclick=()=>{if(!active)return;finish("walk","💰","¡Te retiras como ganador!","Has decidido retirarte con "+money(prize)+". ¡Buena estrategia!");$("modalText").textContent="Te llevas "+money(prize)+". ¡Buena estrategia!"};
 $("start").onclick=start;
-$("fifty").onclick=()=>{if(!active||used.fifty||locked)return;used.fifty=true;const q=questions[level],wrong=[0,1,2,3].filter(i=>i!==q.k).sort(()=>Math.random()-.5).slice(0,2);hidden=wrong;wrong.forEach(i=>{$("answers").children[i].classList.add("eliminated");$("answers").children[i].disabled=true;if(selected===i)selected=-1;});if(selected<0){[...$("answers").children].forEach(b=>b.classList.remove("selected"));$("confirmAnswer").disabled=true;}updateJokers();$("feedback").textContent="50:50: quedan dos opciones. Selecciona una y confírmala."};
+$("fifty").onclick=()=>{
+ if(!active||used.fifty||locked)return;
+ const q=questions[level],answers=[...$("answers").children];
+ if(!q||answers.length!==4||!Number.isInteger(q.k)||q.k<0||q.k>3){
+  $("feedback").textContent="No se pudo aplicar el 50:50: la pregunta no es válida.";return;
+ }
+ used.fifty=true;
+ const wrong=shuffleArray([0,1,2,3].filter(i=>i!==q.k)).slice(0,2);
+ hidden=wrong;
+ wrong.forEach(i=>{
+  const button=answers[i];button.classList.add("eliminated");button.disabled=true;
+  button.setAttribute("aria-hidden","true");button.setAttribute("tabindex","-1");
+  if(selected===i)selected=-1;
+ });
+ if(selected<0){
+  answers.forEach(b=>{b.classList.remove("selected");b.setAttribute("aria-pressed","false")});
+  $("confirmAnswer").disabled=true;
+ }
+ updateJokers();
+ $("feedback").textContent="50:50 aplicado: se eliminaron dos respuestas incorrectas. Quedan dos opciones.";
+ tone(660,.18,"triangle",.04);setTimeout(()=>tone(880,.18,"triangle",.04),130);
+};
 $("audience").onclick=()=>{if(!active||used.audience)return;used.audience=true;const q=questions[level],correct=58+Math.floor(Math.random()*31),left=100-correct;let vals=[Math.floor(left/3),Math.floor(left/3),Math.floor(left/3),0];vals[q.k]=correct;let rest=left;[0,1,2,3].filter(i=>i!==q.k).forEach((i,j)=>{vals[i]=j===2?rest:Math.floor(left/3);rest-=vals[i]});$("feedback").innerHTML="Votación del público: "+vals.map((v,i)=>" "+ "ABCD"[i]+": "+v+"%").join(" · ");updateJokers()};
 $("phone").onclick=()=>{if(!active||used.phone)return;used.phone=true;const q=questions[level];const hint=q.e;const likely=Math.random()<.8?q.k:[0,1,2,3].filter(i=>i!==q.k)[Math.floor(Math.random()*3)];$("feedback").textContent="Tu amigo dice: «Creo que es "+ "ABCD"[likely]+". "+hint+"»";updateJokers()};
 $("second").onclick=()=>{if(!active||used.second)return;secondArmed=true;$("feedback").textContent="Segunda oportunidad activada: si fallas una vez, podrás elegir de nuevo.";updateJokers()};
