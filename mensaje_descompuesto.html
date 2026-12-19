@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b18"><title>Mensaje Descompuesto | Mini Juegos Marcenaro</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#18245a 0,transparent 42%),radial-gradient(ellipse at 90% 20%,#35134d 0,transparent 38%),#070b18;color:#f8fafc;font-family:Inter,system-ui,sans-serif}
+.glass{background:linear-gradient(145deg,rgba(20,30,62,.88),rgba(10,15,34,.88));border:1px solid rgba(148,163,184,.17);box-shadow:0 18px 55px #0005;backdrop-filter:blur(18px)}
+.neon{ text-shadow:0 0 18px #818cf8aa,0 0 35px #a78bfa55}.tile{width:clamp(34px,8vw,52px);height:clamp(42px,10vw,58px);display:grid;place-items:center;border-radius:13px;border:1px solid #6474d966;background:linear-gradient(145deg,#29376d,#141c3d);font-weight:900;font-size:clamp(17px,4.5vw,24px);box-shadow:inset 0 1px #ffffff20,0 8px 20px #0004;transition:.18s;cursor:pointer;user-select:none}.tile:hover{transform:translateY(-3px);border-color:#a5b4fc}.tile.used{opacity:.23;transform:scale(.92);cursor:default}.answer-slot{width:clamp(31px,7.5vw,48px);height:clamp(40px,9vw,54px);border-radius:11px;border:1px dashed #64748b;background:#0b1228;display:grid;place-items:center;font-weight:900;font-size:clamp(16px,4vw,22px);cursor:pointer}.answer-slot.filled{border-style:solid;border-color:#818cf8;background:#252b58;box-shadow:0 0 15px #6366f133}.btn{border-radius:13px;padding:12px 16px;font-weight:800;transition:.18s}.btn:active{transform:scale(.96)}.primary{background:linear-gradient(100deg,#4f46e5,#9333ea);box-shadow:0 8px 25px #6366f144}.secondary{background:#ffffff0c;border:1px solid #ffffff18}.pulse-in{animation:pop .28s ease}@keyframes pop{0%{transform:scale(.8);opacity:.2}100%{transform:scale(1);opacity:1}}@keyframes float{50%{transform:translateY(-7px)}}.float{animation:float 4s ease-in-out infinite}.shake{animation:shake .3s}@keyframes shake{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}.good{animation:good .5s}@keyframes good{50%{box-shadow:0 0 32px #22c55e88}}input{outline:none}
+</style>
+</head>
+<body class="px-3 pb-8">
+<header class="max-w-3xl mx-auto pt-4">
+ <div class="glass rounded-2xl p-3 flex items-center justify-between gap-3">
+  <a href="index_MINI_JUEGOS_MOVIL.html" class="text-xs sm:text-sm text-indigo-200 font-bold">← Mini Juegos</a>
+  <div class="text-center"><div class="font-black text-sm sm:text-base">MINI JUEGOS <span class="text-fuchsia-300">MARCENARO</span></div><div class="text-[10px] text-slate-400">MENSAJE DESCOMPUESTO</div></div>
+  <button id="authBtn" class="text-[10px] sm:text-xs rounded-xl bg-indigo-500/20 border border-indigo-300/20 px-3 py-2 font-bold">Iniciar sesión</button>
+ </div>
+ <div class="glass rounded-2xl mt-3 p-3 flex items-center gap-3">
+  <div id="avatar" class="w-10 h-10 rounded-full bg-indigo-500/20 grid place-items-center text-xl">👤</div>
+  <div class="min-w-0 flex-1"><div id="playerName" class="font-bold text-sm truncate">Invitado</div><div id="cloudStatus" class="text-[10px] text-slate-400">Progreso local • inicia sesión para sincronizar</div></div>
+  <button id="statsBtn" class="secondary btn text-xs">📊 Estadísticas</button>
+ </div>
+</header>
+<main class="max-w-3xl mx-auto mt-5">
+ <section class="text-center mb-5">
+  <div class="inline-flex items-center gap-2 rounded-full px-3 py-1 bg-fuchsia-400/10 border border-fuchsia-300/20 text-fuchsia-200 text-[10px] font-black tracking-[.2em]">🧩 NUEVO DESAFÍO</div>
+  <h1 class="neon text-3xl sm:text-5xl font-black mt-3 tracking-tight">MENSAJE<br class="sm:hidden"> DESCOMPUESTO</h1>
+  <p class="text-slate-400 text-xs sm:text-sm mt-2">Las letras están fuera de lugar. ¡Ordénalas y descifra la palabra!</p>
+ </section>
+ <div class="grid grid-cols-3 gap-2 mb-3">
+  <div class="glass rounded-xl p-3 text-center"><div class="text-[10px] text-slate-400">PUNTOS</div><div id="score" class="text-xl font-black text-amber-300">0</div></div>
+  <div class="glass rounded-xl p-3 text-center"><div class="text-[10px] text-slate-400">RACHA</div><div id="streak" class="text-xl font-black text-emerald-300">0 🔥</div></div>
+  <div class="glass rounded-xl p-3 text-center"><div class="text-[10px] text-slate-400">RONDA</div><div id="round" class="text-xl font-black text-sky-300">1</div></div>
+ </div>
+ <section class="glass rounded-3xl p-4 sm:p-6">
+  <div class="flex justify-between items-center gap-2 mb-4"><span id="level" class="text-[10px] font-black tracking-widest text-indigo-200 bg-indigo-400/10 border border-indigo-300/20 rounded-full px-3 py-1">DIFICULTAD ALEATORIA</span><span id="length" class="text-xs text-slate-400">— letras</span></div>
+  <div class="text-center">
+   <div class="text-[10px] text-slate-500 font-bold tracking-[.2em] mb-3">PALABRA DESORDENADA</div>
+   <div id="scrambled" class="flex flex-wrap justify-center gap-2 min-h-[58px]"></div>
+   <div class="text-xs text-slate-400 mt-3">Toca las letras para colocarlas abajo o escribe tu respuesta.</div>
+  </div>
+  <div class="mt-6">
+   <div class="flex items-center justify-between mb-2"><span class="text-[10px] text-slate-400 font-bold tracking-widest">TU RESPUESTA</span><button id="clearBtn" class="text-[11px] text-indigo-300 font-bold">Limpiar ↺</button></div>
+   <div id="answerSlots" class="flex flex-wrap justify-center gap-1.5 min-h-[56px]"></div>
+  </div>
+  <div class="mt-5">
+   <label for="typed" class="text-[10px] text-slate-400 font-bold tracking-widest">O ESCRÍBELA CON EL TECLADO</label>
+   <div class="flex gap-2 mt-2"><input id="typed" autocomplete="off" autocapitalize="characters" placeholder="Escribe la palabra..." class="min-w-0 flex-1 rounded-xl bg-slate-950/70 border border-slate-700 px-4 py-3 text-center font-black tracking-widest uppercase focus:border-indigo-400"><button id="useTyped" class="btn secondary text-xs">Usar</button></div>
+  </div>
+  <div id="feedback" aria-live="polite" class="min-h-7 text-center text-sm font-bold mt-3"></div>
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2">
+   <button id="hintBtn" class="btn secondary text-xs">💡 Pista (- puntos)</button><button id="checkBtn" class="btn primary text-xs col-span-1 sm:col-span-1">Comprobar ✓</button><button id="skipBtn" class="btn secondary text-xs">Saltar</button><button id="nextBtn" class="btn secondary text-xs hidden">Siguiente →</button>
+  </div>
+ </section>
+ <div class="text-center text-[10px] text-slate-500 mt-4">Una palabra nueva en cada ronda • dificultad aleatoria • progreso sincronizado</div>
+</main>
+<div id="statsModal" class="fixed inset-0 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 z-50"><div class="glass rounded-3xl p-5 w-full max-w-sm"><div class="flex justify-between items-center"><h2 class="font-black text-xl">📊 Tus estadísticas</h2><button id="closeStats" class="text-slate-400 text-xl">✕</button></div><div class="grid grid-cols-2 gap-3 mt-5" id="statsGrid"></div><p id="statsLabel" class="text-center text-xs text-slate-400 mt-4">Guardado local</p></div></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,writeBatch} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+const APP_ID="mensaje-descompuesto";
+const firebaseConfig={apiKey:"AIzaSyC7hjuWiRx3uBdfKAS3mj9na6zqO6xtQUY",authDomain:"palabra-secre.firebaseapp.com",projectId:"palabra-secre",storageBucket:"palabra-secre.firebasestorage.app",messagingSenderId:"1057501011597",appId:"1:1057501011597:web:ab2dd815a8ad9a293cccc4"};
+let auth=null,db=null,user=null,provider=null;
+try{const app=initializeApp(firebaseConfig,"mensajeDescompuesto");auth=getAuth(app);db=getFirestore(app);provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});}catch(e){console.warn("Firebase no disponible",e)}
+const $=id=>document.getElementById(id);
+const bank=[
+["SOL","PAN","LUZ","MAR","REY","VOZ","ORO","RIO","PAZ","UVA","GATO","CASA","LUNA","AGUA","AZUL","FLOR","ISLA","VIDA","NUBE","ARTE","RUTA","AMOR","ROCA","AIRE","LAGO","MESA","PINO","MIEL","TREN","HOJA","BOLA","CAJA","RANA","PATO","LOBO","COPA","ROPA","TELA","LORO","CARA","BOCA","MANO","FOTO","MOTO","TAZA","RATA","SAPO"],
+["PERRO","PLAYA","LIBRO","FUEGO","MUNDO","RELOJ","VALLE","TIGRE","SUEÑO","MAGIA","BARCO","CIELO","ARBOL","NOCHE","PLUMA","VERDE","MONTE","CAMPO","FRUTA","HOTEL","CARTA","LLAVE","GAFAS","SILLA","BOLSO","LAPIZ","CABLE","LIMON","MELON","FRESA","MANGO","PERLA","CALOR","VAPOR","HIELO","NIEVE","ARENA","POLVO","DISCO","PIZZA","FUTBOL","MUSICA","CAMINO","TESORO","PUERTA","CIUDAD","TIEMPO","LLUVIA","VIENTO","SANGRE","PLANTA","CUERPO","JARDIN","MADERA","TEATRO","JIRAFA","VERANO","ESPEJO","CENTRO","BOSQUE","OCEANO","BLANCO","AMARGO","FUERTE","LIGERO","PESADO","RAPIDO","GRANDE","CABEZA","PIERNA","BANANA","TOMATE","PEPINO","HELADO","POSTRE","LENGUA","DIENTE","PUEBLO","MEDICO","COHETE"],
+["PLANETA","CIENCIA","GALAXIA","DESTINO","ENERGIA","TRIUNFO","LEYENDA","CORAZON","SECRETO","MEMORIA","VENTANA","PALABRA","CANCION","GIRASOL","RIQUEZA","BRAVURA","BARRERA","CAMELLO","REFUGIO","ANTIGUO","ESPECIE","PINTURA","MASCOTA","SILUETA","CORTINA","PUERTAS","PAREDES","CUADROS","ADORNOS","PLANTAS","ARBOLES","INSECTO","PAJAROS","TIBURON","MEDUSAS","COMETAS","ESPACIO","MOTORES","ABUELOS","CAMISAS","ZAPATOS","VESTIDO","CORBATA","GUANTES","CALZADO"],
+["HISTORIA","SILENCIO","ESTRELLA","ACERTIJO","CRIATURA","AVENTURA","CASTILLO","MARIPOSA","LIBERTAD","BRUJERIA","TORMENTA","FANTASMA","LINTERNA","VICTORIA","PASAJERO","ESTACION","SOMBRERO","UNIVERSO","MISTERIO","ELEFANTE","TESORERO","INVIERNO","GUERRERO","PIRAMIDE","LABERINTO","MARAVILLA","DESCUBRIR","MONTAÑAS","DINOSAURIO","TELEFONO","MARCADOR","BIBLIOTECA","CHOCOLATE","COMPUTADORA","MARIPOSAS","RELAMPAGO","ESMERALDA","AVIONETA","CAMINANTE","ARQUITECTO"]
+].flat().map(w=>w.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/Ñ/g,"N"));
+let stats={won:0,lost:0,played:0,streak:0,bestStreak:0,score:0,hints:0},round=1,word="",scramble=[],selected=[],hintUsed=false,locked=false,score=0,streak=0;
+const KEY="mensajeDescompuestoStats";
+function loadLocal(){try{stats={...stats,...JSON.parse(localStorage.getItem(KEY)||"{}")};score=stats.score||0;streak=stats.streak||0}catch{}}
+function saveLocal(){stats.score=score;stats.streak=streak;stats.bestStreak=Math.max(stats.bestStreak||0,streak);localStorage.setItem(KEY,JSON.stringify(stats));renderStats()}
+function renderStats(){$("score").textContent=score.toLocaleString("es");$("streak").textContent=streak+" 🔥";$("round").textContent=round}
+function shuffleWord(w){let a=[...w],b;do{b=[...a].sort(()=>Math.random()-.5)}while(b.join("")===w);return b}
+function chooseWord(){const pool=bank.filter(w=>w.length>=3&&w.length<=12);return pool[Math.floor(Math.random()*pool.length)]}
+function startRound(){word=chooseWord();scramble=shuffleWord(word);selected=[];hintUsed=false;locked=false;$("typed").value="";$("typed").dataset.answer="";$("feedback").textContent="";$("feedback").className="min-h-7 text-center text-sm font-bold mt-3";$("nextBtn").classList.add("hidden");$("checkBtn").classList.remove("hidden");$("length").textContent=word.length+" letras";let level=word.length<=4?"RÁPIDA":word.length<=6?"INTERMEDIA":word.length<=8?"AVANZADA":"EXPERTA";$("level").textContent="DIFICULTAD ALEATORIA • "+level;$("scrambled").innerHTML="";scramble.forEach((c,i)=>{const b=document.createElement("button");b.className="tile pulse-in";b.textContent=c;b.type="button";b.dataset.index=i;b.addEventListener("click",()=>pick(i));$("scrambled").appendChild(b)});drawSlots();renderStats()}
+function drawSlots(){const root=$("answerSlots");root.innerHTML="";for(let i=0;i<word.length;i++){const b=document.createElement("button");b.type="button";b.className="answer-slot"+(selected[i]!==undefined?" filled":"");b.textContent=selected[i]===undefined?"":scramble[selected[i]];b.addEventListener("click",()=>{if(locked)return;selected.splice(i,1);selected=selected.filter(x=>x!==null);drawSlots();syncTiles()});root.appendChild(b)}syncTiles()}
+function pick(i){if(locked||selected.includes(i))return;selected.push(i);drawSlots();if(selected.length===word.length)$("feedback").textContent="¡Ya casi! Comprueba tu respuesta."}
+function syncTiles(){document.querySelectorAll("#scrambled .tile").forEach(b=>b.classList.toggle("used",selected.includes(Number(b.dataset.index))))}
+function currentAnswer(){return selected.map(i=>scramble[i]).join("")}
+function useTyped(){const v=$("typed").value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-ZÑ]/g,"");if(!v)return;selected=[];drawSlots();if(v.length===word.length){$("feedback").textContent="Respuesta escrita lista. Pulsa Comprobar."; $("typed").dataset.answer=v}else{$("typed").dataset.answer=v;$("feedback").textContent="La palabra tiene "+word.length+" letras."}}
+function check(){if(locked)return;const typed=$("typed").dataset.answer||"";const answer=typed?typed:currentAnswer();if(answer.length!==word.length){$("feedback").textContent="Completa todas las letras o escribe la palabra.";return}if(answer===word){locked=true;const gained=Math.max(20,word.length*12);score+=gained;streak++;stats.won++;stats.played++;$("feedback").textContent="¡MENSAJE DESCIFRADO! +"+gained+" puntos 🎉";$("feedback").className="min-h-7 text-center text-sm font-black mt-3 text-emerald-300 good";$("nextBtn").classList.remove("hidden");$("checkBtn").classList.add("hidden");$("answerSlots").classList.add("good");saveLocal();saveCloud();}else{$("feedback").textContent="No es esa palabra. ¡Inténtalo otra vez!";$("feedback").className="min-h-7 text-center text-sm font-bold mt-3 text-rose-300 shake";$("typed").dataset.answer="";}}
+function next(){round++;$("answerSlots").classList.remove("good");$("typed").dataset.answer="";startRound()}
+function hint(){if(locked||hintUsed)return;hintUsed=true;const missing=word[0];$("feedback").textContent="Pista: la palabra comienza con «"+missing+"» (−15 puntos si aciertas).";$("typed").dataset.answer="";score=Math.max(0,score-5);renderStats()}
+function skip(){if(locked)return;stats.lost++;stats.played++;streak=0;locked=true;$("feedback").textContent="La palabra era: "+word+" • ¡Vamos por otra!";$("feedback").className="min-h-7 text-center text-sm font-bold mt-3 text-amber-300";$("nextBtn").classList.remove("hidden");$("checkBtn").classList.add("hidden");saveLocal();saveCloud()}
+$("clearBtn").onclick=()=>{selected=[];$("typed").value="";$("typed").dataset.answer="";drawSlots();$("feedback").textContent=""};
+$("useTyped").onclick=useTyped;$("typed").addEventListener("keydown",e=>{if(e.key==="Enter"){useTyped();check()}});$("checkBtn").onclick=check;$("nextBtn").onclick=next;$("skipBtn").onclick=skip;$("hintBtn").onclick=hint;
+function renderStatsModal(){const items=[["Partidas",stats.played],["Acertadas",stats.won],["Falladas",stats.lost],["Efectividad",stats.played?Math.round(stats.won/stats.played*100)+"%":"0%"],["Mejor racha",stats.bestStreak],["Puntos",score]];$("statsGrid").innerHTML=items.map(([k,v])=>`<div class="rounded-xl bg-white/5 p-3 text-center"><div class="text-[10px] text-slate-400">${k}</div><div class="font-black text-xl text-indigo-200">${v}</div></div>`).join("");$("statsLabel").textContent=user?"Guardado en la nube ☁️":"Guardado localmente"}
+$("statsBtn").onclick=()=>{$("statsModal").classList.remove("hidden");$("statsModal").classList.add("flex");renderStatsModal()};$("closeStats").onclick=()=>{$("statsModal").classList.add("hidden");$("statsModal").classList.remove("flex")};
+async function saveCloud(){if(!db||!user)return;const sref=doc(db,"artifacts",APP_ID,"users",user.uid,"gameData","stats"),lref=doc(db,"artifacts",APP_ID,"leaderboard",user.uid);const payload={...stats,score,updatedAt:new Date().toISOString()};const rank={userId:user.uid,displayName:user.displayName||"Jugador",photoURL:user.photoURL||"",...payload};try{const batch=writeBatch(db);batch.set(sref,payload,{merge:true});batch.set(lref,rank,{merge:true});await batch.commit();$("cloudStatus").textContent="Progreso sincronizado ☁️"}catch(e){console.error(e);$("cloudStatus").textContent="No se pudo sincronizar • guardado local"}}
+async function syncCloud(){if(!db||!user)return;try{const ref=doc(db,"artifacts",APP_ID,"users",user.uid,"gameData","stats"),snap=await getDoc(ref);if(snap.exists()){const cloud=snap.data();stats={...stats,...cloud};score=Number(cloud.score||0);streak=Number(cloud.streak||0);saveLocal()}else await saveCloud();renderStats()}catch(e){console.warn("Sync",e)}}
+$("authBtn").onclick=async()=>{if(!auth)return alert("Firebase no está disponible.");try{if(user)await signOut(auth);else await signInWithPopup(auth,provider)}catch(e){console.error(e);alert("No se pudo conectar con Google. Revisa los dominios autorizados en Firebase.")}};
+if(auth)onAuthStateChanged(auth,async u=>{user=u;if(u){$("playerName").textContent=u.displayName||"Jugador";$("avatar").innerHTML=u.photoURL?`<img src="${u.photoURL}" class="w-full h-full rounded-full object-cover" alt="">`:"👤";$("authBtn").textContent="Cerrar sesión";$("cloudStatus").textContent="Conectando con la nube…";await syncCloud()}else{$("playerName").textContent="Invitado";$("avatar").textContent="👤";$("authBtn").textContent="Iniciar sesión";$("cloudStatus").textContent="Progreso local • inicia sesión para sincronizar"}});
+loadLocal();renderStats();startRound();
+</script>
+</body></html>
