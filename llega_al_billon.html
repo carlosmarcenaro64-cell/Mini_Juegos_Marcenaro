@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06132e"><title>Llega al Billón | Mini Juegos Marcenaro</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#183d79 0,transparent 45%),radial-gradient(ellipse at 95% 40%,#35135c 0,transparent 32%),#050b19;color:#f8fafc;font-family:Inter,system-ui,sans-serif}
+.glass{background:linear-gradient(145deg,rgba(13,31,67,.92),rgba(5,13,32,.94));border:1px solid #7da5e52c;box-shadow:0 18px 55px #0007;backdrop-filter:blur(18px)}
+.gold{color:#ffd76a;text-shadow:0 0 20px #f6b93655}.stage{background:radial-gradient(ellipse at 50% 0%,#164b83 0,transparent 62%),linear-gradient(160deg,#081a3b,#050b1b)}
+.answer{background:linear-gradient(100deg,#122b55,#0b1a38);border:1px solid #5281bd88;border-radius:14px;text-align:left;min-height:58px;padding:12px;display:flex;align-items:center;gap:10px;font-weight:700;transition:.2s}
+.answer:hover:not(:disabled){border-color:#ffd76a;transform:translateY(-2px);background:#193b69}.answer.selected{border-color:#ffc94a;background:linear-gradient(100deg,#68471c,#302b28)}.answer.correct{border-color:#34d399;background:#064e3b}.answer.wrong{border-color:#fb7185;background:#571b30}.answer:disabled{cursor:default;opacity:.9}
+.letter{color:#f8c84c;font-weight:900}.btn{border:1px solid #ffffff24;background:#ffffff0b;border-radius:13px;padding:11px 13px;font-weight:800;transition:.18s}.btn:active{transform:scale(.96)}.btn:disabled{opacity:.35;cursor:not-allowed}.joker{border-color:#d6ae4b66;background:linear-gradient(145deg,#352b18,#171d2c)}.ladder-row{border:1px solid #ffffff0c;background:#0c1b36;border-radius:9px;padding:7px 10px;display:flex;align-items:center;gap:8px;font-size:12px}.ladder-row.current{border-color:#ffd76a;background:linear-gradient(90deg,#60451a,#1a2b49);box-shadow:0 0 18px #eab84b35;color:#ffe49a}.ladder-row.safe{border-color:#2e9b79}.ladder-row.passed{color:#86efac}.pulse{animation:pulse 1.8s infinite}@keyframes pulse{50%{box-shadow:0 0 25px #eab84b55}}@keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}.pop{animation:pop .35s ease both}.modal{background:#020617dc;backdrop-filter:blur(12px)}.timerbar{height:5px;background:#ffffff14;border-radius:99px;overflow:hidden}.timerbar>i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#facc15,#fb7185);width:100%;transition:width .3s}
+@media(max-width:640px){.answer{min-height:54px;padding:10px;font-size:13px}.game-layout{grid-template-columns:1fr!important}.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.ladder-row{padding:6px;font-size:10px}.ladder-row span:last-child{font-size:10px}}
+</style>
+</head>
+<body class="px-3 pb-8">
+<header class="max-w-6xl mx-auto pt-3">
+ <div class="glass rounded-2xl p-3 flex items-center justify-between gap-3">
+  <a href="index.html" class="text-xs sm:text-sm text-sky-200 font-bold">← Mini Juegos</a>
+  <div class="text-center"><div class="font-black text-sm sm:text-base">MINI JUEGOS <span class="text-amber-300">MARCENARO</span></div><div class="text-[10px] text-slate-400 tracking-widest">CONCURSO DE CULTURA GENERAL</div></div>
+  <button id="soundBtn" class="btn text-xs">🔊</button>
+ </div>
+</header>
+<main class="max-w-6xl mx-auto mt-4">
+ <section class="stage rounded-3xl border border-sky-300/15 p-4 sm:p-6 text-center relative overflow-hidden">
+  <div class="absolute inset-0 opacity-20 pointer-events-none" style="background:repeating-conic-gradient(from 0deg at 50% 0%,transparent 0deg 8deg,#4e9be9 8.3deg 8.6deg,transparent 9deg 16deg)"></div>
+  <div class="relative">
+   <div class="text-[10px] sm:text-xs font-black tracking-[.35em] text-sky-200">EL GRAN CONCURSO</div>
+   <h1 class="gold text-3xl sm:text-5xl font-black tracking-tight mt-2">LLEGA AL BILLÓN</h1>
+   <p class="text-slate-300 text-xs sm:text-sm mt-2">15 preguntas. 4 comodines. Un premio extraordinario.</p>
+   <div class="flex justify-center gap-2 mt-4 flex-wrap"><span class="rounded-full bg-sky-400/10 border border-sky-300/20 px-3 py-1 text-[10px]">🌎 Cultura general</span><span class="rounded-full bg-amber-400/10 border border-amber-300/20 px-3 py-1 text-[10px]">📈 Dificultad progresiva</span><span class="rounded-full bg-emerald-400/10 border border-emerald-300/20 px-3 py-1 text-[10px]">🃏 4 comodines</span></div>
+  </div>
+ </section>
+ <div class="game-layout grid grid-cols-[minmax(0,1fr)_260px] gap-4 mt-4 items-start">
+  <section class="min-w-0">
+   <div class="grid grid-cols-3 gap-2 mb-3">
+    <div class="glass rounded-xl p-3 text-center"><div class="text-[9px] text-slate-400">PREGUNTA</div><div id="qNum" class="text-xl font-black text-sky-200">1 / 15</div></div>
+    <div class="glass rounded-xl p-3 text-center"><div class="text-[9px] text-slate-400">PREMIO ACTUAL</div><div id="currentPrize" class="text-sm sm:text-lg font-black gold">$0</div></div>
+    <div class="glass rounded-xl p-3 text-center"><div class="text-[9px] text-slate-400">RÉCORD</div><div id="record" class="text-sm sm:text-lg font-black text-emerald-300">$0</div></div>
+   </div>
+   <div class="glass rounded-3xl p-4 sm:p-6">
+    <div class="flex items-center justify-between gap-2 mb-4"><span id="category" class="text-[10px] font-black tracking-widest text-sky-200 bg-sky-400/10 border border-sky-300/20 rounded-full px-3 py-1">CULTURA GENERAL</span><span id="difficulty" class="text-[10px] text-amber-200 font-bold">NIVEL 1 • FÁCIL</span></div>
+    <div id="question" class="text-lg sm:text-2xl leading-snug font-extrabold min-h-[86px] flex items-center">Prepárate para comenzar.</div>
+    <div class="timerbar mt-3"><i id="timerFill"></i></div>
+    <div id="timerLabel" class="text-right text-[10px] text-slate-500 mt-1">Sin límite de tiempo</div>
+    <div id="answers" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-5">
+      <button class="answer"><span class="letter">A:</span> —</button><button class="answer"><span class="letter">B:</span> —</button><button class="answer"><span class="letter">C:</span> —</button><button class="answer"><span class="letter">D:</span> —</button>
+    </div>
+    <div id="feedback" aria-live="polite" class="min-h-8 text-center text-sm font-bold mt-4"></div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2">
+     <button id="fifty" class="btn joker text-xs">½ 50:50</button><button id="audience" class="btn joker text-xs">👥 Público</button><button id="phone" class="btn joker text-xs">📞 Llamada</button><button id="second" class="btn joker text-xs">✨ Segunda oportunidad</button>
+    </div>
+    <div class="flex flex-wrap gap-2 mt-4"><button id="start" class="btn bg-gradient-to-r from-amber-500 to-yellow-600 text-slate-950 flex-1">🎬 Comenzar concurso</button><button id="walk" class="btn" disabled>Retirarme con el premio</button></div>
+   </div>
+   <div class="text-center text-[10px] text-slate-500 mt-3">Puedes jugar sin iniciar sesión. Tu récord queda guardado en este dispositivo.</div>
+  </section>
+  <aside class="glass rounded-3xl p-3 sm:p-4">
+   <div class="flex items-center justify-between mb-3"><h2 class="font-black text-sm">🏆 Escalera de premios</h2><span class="text-[9px] text-slate-400">15 NIVELES</span></div>
+   <div id="ladder" class="ladder flex flex-col-reverse gap-1.5"></div>
+   <div class="mt-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/20"><div class="text-[9px] text-emerald-300 font-black">PREMIOS GARANTIZADOS</div><div class="text-xs text-slate-300 mt-1">Pregunta 5: $1,000,000<br>Pregunta 10: $32,000,000</div></div>
+  </aside>
+ </div>
+</main>
+<div id="modal" class="modal fixed inset-0 z-50 hidden items-center justify-center p-4"><div class="glass rounded-3xl p-6 w-full max-w-md text-center pop"><div id="modalIcon" class="text-5xl">🏆</div><h2 id="modalTitle" class="text-2xl font-black gold mt-3">Fin del concurso</h2><p id="modalText" class="text-sm text-slate-300 mt-3"></p><button id="modalBtn" class="btn bg-gradient-to-r from-amber-500 to-yellow-600 text-slate-950 w-full mt-5">Volver a jugar</button></div></div>
+<script>
+const prizes=[50000,100000,250000,500000,1000000,2000000,4000000,8000000,16000000,32000000,64000000,125000000,250000000,500000000,1000000000];
+const bank=[
+{c:"Geografía",d:1,q:"¿Cuál es la capital de El Salvador?",a:["San Salvador","Santa Ana","San Miguel","La Libertad"],k:0,e:"San Salvador es la capital y principal centro político del país."},
+{c:"Ciencia",d:1,q:"¿Qué planeta es conocido como el planeta rojo?",a:["Venus","Marte","Júpiter","Mercurio"],k:1,e:"Marte recibe ese nombre por el óxido de hierro de su superficie."},
+{c:"Historia",d:1,q:"¿En qué continente se encuentran las pirámides de Guiza?",a:["Asia","Europa","África","América"],k:2,e:"Las pirámides de Guiza están en Egipto, al noreste de África."},
+{c:"Naturaleza",d:1,q:"¿Cuál es el mamífero más grande del mundo?",a:["Elefante africano","Jirafa","Tiburón blanco","Ballena azul"],k:3,e:"La ballena azul puede superar los 25 metros de longitud."},
+{c:"Deportes",d:1,q:"¿Cuántos jugadores de un equipo de fútbol están en el campo al iniciar un partido?",a:["9","10","11","12"],k:2,e:"Cada equipo inicia con once jugadores en el terreno."},
+{c:"Arte",d:2,q:"¿Quién pintó la Mona Lisa?",a:["Vincent van Gogh","Leonardo da Vinci","Pablo Picasso","Claude Monet"],k:1,e:"Leonardo da Vinci pintó el retrato durante el Renacimiento."},
+{c:"Ciencia",d:2,q:"¿Qué gas absorben principalmente las plantas durante la fotosíntesis?",a:["Oxígeno","Nitrógeno","Dióxido de carbono","Hidrógeno"],k:2,e:"Las plantas utilizan dióxido de carbono, agua y luz para producir azúcares."},
+{c:"Literatura",d:2,q:"¿Quién escribió Don Quijote de la Mancha?",a:["Federico García Lorca","Miguel de Cervantes","Lope de Vega","Francisco de Quevedo"],k:1,e:"Miguel de Cervantes publicó la primera parte en 1605."},
+{c:"Geografía",d:2,q:"¿Cuál es el océano más extenso de la Tierra?",a:["Atlántico","Índico","Ártico","Pacífico"],k:3,e:"El Pacífico cubre aproximadamente un tercio de la superficie terrestre."},
+{c:"Tecnología",d:2,q:"¿Qué significan las siglas WWW?",a:["World Wide Web","Wide World Window","Web World Wire","World Web Work"],k:0,e:"World Wide Web es el sistema de documentos y recursos enlazados de Internet."},
+{c:"Historia",d:3,q:"¿En qué año cayó el Muro de Berlín?",a:["1985","1987","1989","1991"],k:2,e:"La apertura del Muro de Berlín ocurrió en noviembre de 1989."},
+{c:"Ciencia",d:3,q:"¿Cuál es el elemento químico cuyo símbolo es W?",a:["Wolframio","Vanadio","Wismuto","Tungsteno líquido"],k:0,e:"W representa al wolframio, también conocido como tungsteno."},
+{c:"Música",d:3,q:"¿Qué compositor creó la Novena Sinfonía, conocida por su Oda a la alegría?",a:["Mozart","Bach","Beethoven","Chopin"],k:2,e:"Ludwig van Beethoven incorporó un coro en el movimiento final."},
+{c:"Astronomía",d:3,q:"¿Cuál es la luna más grande del sistema solar?",a:["Titán","Ganímedes","Europa","La Luna"],k:1,e:"Ganímedes, satélite de Júpiter, es incluso mayor que Mercurio."},
+{c:"Matemáticas",d:3,q:"¿Cuál es el valor de π redondeado a tres decimales?",a:["3.124","3.142","3. ká","3.146"],k:1,e:"Pi comienza 3.14159…, por eso redondeado a tres decimales es 3.142."},
+{c:"Biología",d:4,q:"¿Qué orgánulo celular es conocido como la central energética de la célula?",a:["Ribosoma","Lisosoma","Mitocondria","Aparato de Golgi"],k:2,e:"Las mitocondrias producen gran parte del ATP celular."},
+{c:"Geografía",d:4,q:"¿Cuál de estos países no tiene salida al mar?",a:["Croacia","Bolivia","Portugal","Noruega"],k:1,e:"Bolivia es un país sin litoral desde el siglo XIX."},
+{c:"Física",d:4,q:"¿Qué unidad del Sistema Internacional mide la capacitancia eléctrica?",a:["Henrio","Faradio","Tesla","Weber"],k:1,e:"La capacitancia se mide en faradios, en honor a Michael Faraday."},
+{c:"Historia",d:4,q:"¿Qué tratado puso fin formalmente a la Primera Guerra Mundial con Alemania?",a:["Tratado de Utrecht","Tratado de Versalles","Tratado de París","Tratado de Tordesillas"],k:1,e:"El Tratado de Versalles fue firmado en 1919."},
+{c:"Literatura",d:4,q:"¿Quién es el autor de Cien años de soledad?",a:["Mario Vargas Llosa","Julio Cortázar","Gabriel García Márquez","Jorge Luis Borges"],k:2,e:"La novela de Gabriel García Márquez apareció en 1967."},
+{c:"Química",d:5,q:"¿Cuál es el número atómico del osmio?",a:["74","76","78","80"],k:1,e:"El osmio tiene número atómico 76."},
+{c:"Historia",d:5,q:"¿Qué dinastía gobernó China durante la construcción de gran parte de la Ciudad Prohibida?",a:["Tang","Song","Ming","Qing"],k:2,e:"La Ciudad Prohibida fue construida durante la dinastía Ming."},
+{c:"Arte",d:5,q:"¿Quién compuso la ópera El anillo del nibelungo?",a:["Giuseppe Verdi","Richard Wagner","Giacomo Puccini","Richard Strauss"],k:1,e:"La tetralogía operística es obra de Richard Wagner."},
+{c:"Ciencia",d:5,q:"¿Qué físico formuló el principio de exclusión?",a:["Niels Bohr","Wolfgang Pauli","Erwin Schrödinger","Max Planck"],k:1,e:"Wolfgang Pauli formuló el principio en 1925."},
+{c:"Geografía",d:5,q:"¿Cuál es la capital de Bután?",a:["Katmandú","Thimphu","Daca","Vientián"],k:1,e:"Thimphu es la capital de Bután, en el Himalaya."},
+{c:"Matemáticas",d:5,q:"¿Cuántas caras tiene un icosaedro regular?",a:["12","16","20","24"],k:2,e:"Un icosaedro regular está formado por veinte caras triangulares."},
+{c:"Biología",d:5,q:"¿Qué científico acuñó el término 'célula' al observar corcho?",a:["Antonie van Leeuwenhoek","Robert Hooke","Louis Pasteur","Matthias Schleiden"],k:1,e:"Robert Hooke utilizó el término en 1665."},
+{c:"Astronomía",d:5,q:"¿Qué astrónomo calculó las leyes del movimiento planetario?",a:["Tycho Brahe","Johannes Kepler","Edwin Hubble","Carl Sagan"],k:1,e:"Johannes Kepler describió matemáticamente las órbitas planetarias."},
+{c:"Historia",d:5,q:"¿En qué ciudad se firmó la paz que puso fin a la Guerra de los Treinta Años?",a:["Augsburgo","Westfalia (Münster y Osnabrück)","Viena","Ginebra"],k:1,e:"La Paz de Westfalia se negoció y firmó en Münster y Osnabrück en 1648."},
+{c:"Ciencia",d:5,q:"¿Qué constante física relaciona la energía de un fotón con su frecuencia?",a:["Constante de Boltzmann","Constante de Planck","Constante gravitacional","Número de Avogadro"],k:1,e:"La ecuación es E = hν, donde h es la constante de Planck."}
+];
+const $=id=>document.getElementById(id);let level=0,active=false,locked=false,used={fifty:false,audience:false,phone:false,second:false},secondArmed=false,hidden=[],selected=-1,record=Number(localStorage.getItem("bill_record")||0),prize=0,wrongAnswer=false,audioOn=true;
+$("record").textContent=money(record);
+function money(n){return "$"+Number(n).toLocaleString("en-US")}
+function shuffledQuestions(){let groups=[1,2,3,4,5].map(d=>bank.filter(x=>x.d===d).sort(()=>Math.random()-.5));return groups.flatMap(g=>g.slice(0,3))}
+let questions=[];
+function drawLadder(){ $("ladder").innerHTML=prizes.map((p,i)=>{let n=i+1,cl=n===level+1&&active?"current":n===5||n===10?"safe":n<=level?"passed":"";return `<div class="ladder-row ${cl}"><b class="w-5">${n}</b><span class="flex-1">${money(p)}</span>${n===5||n===10?'<span>◆</span>':''}</div>`}).join("");}
+function render(){const q=questions[level];$("qNum").textContent=(level+1)+" / 15";$("currentPrize").textContent=money(prize);$("record").textContent=money(record);$("category").textContent=q.c.toUpperCase();$("difficulty").textContent="NIVEL "+q.d+" • "+["","FÁCIL","INTERMEDIO","AVANZADO","DIFÍCIL","EXPERTO"][q.d];$("question").textContent=q.q;$("feedback").textContent="";$("answers").innerHTML=q.a.map((a,i)=>`<button class="answer" data-i="${i}"><span class="letter">${"ABCD"[i]}:</span><span>${a}</span></button>`).join("");[...$("answers").children].forEach(b=>b.onclick=()=>choose(Number(b.dataset.i)));$("walk").disabled=false;drawLadder();updateJokers();}
+function updateJokers(){["fifty","audience","phone","second"].forEach(id=>{$(id).disabled=!active||used[id]||locked});}
+function start(){questions=shuffledQuestions();level=0;prize=0;active=true;locked=false;used={fifty:false,audience:false,phone:false,second:false};secondArmed=false;hidden=[];$("start").textContent="Reiniciar concurso";$("start").onclick=()=>{if(confirm("¿Reiniciar el concurso? Perderás el avance actual."))start()};render();}
+function safePrize(){return level>=10?prizes[9]:level>=5?prizes[4]:0}
+function choose(i){if(!active||locked||hidden.includes(i))return;locked=true;selected=i;const q=questions[level],buttons=[...$("answers").children];buttons[i].classList.add("selected");setTimeout(()=>{if(i===q.k){buttons[i].classList.remove("selected");buttons[i].classList.add("correct");prize=prizes[level];$("feedback").innerHTML="¡RESPUESTA CORRECTA! <span class='text-amber-300'>"+money(prize)+"</span><br><span class='text-xs text-slate-400 font-normal'>"+q.e+"</span>";if(level===14){finish("win","🏆","¡LO LOGRASTE!","¡Has alcanzado el premio máximo de "+money(prize)+"! Eres el campeón de Llega al Billón.");return}level++;setTimeout(()=>{locked=false;render()},1700)}else{buttons[i].classList.remove("selected");buttons[i].classList.add("wrong");buttons[q.k].classList.add("correct");if(secondArmed){secondArmed=false;used.second=true;$("feedback").textContent="La segunda oportunidad se activó. Elige otra respuesta.";locked=false;updateJokers();return}setTimeout(()=>finish("lose","💔","Fin del concurso","La respuesta correcta era "+q.a[q.k]+". Te llevas "+money(safePrize())+" como premio garantizado."),1400)}},700)}
+function finish(type,icon,title,msg){active=false;locked=true;const won=type==="win"?prizes[14]:safePrize();if(won>record){record=won;localStorage.setItem("bill_record",record)}$("currentPrize").textContent=money(won);$("record").textContent=money(record);$("walk").disabled=true;drawLadder();$("modalIcon").textContent=icon;$("modalTitle").textContent=title;$("modalText").textContent=msg;$("modal").classList.remove("hidden");$("modal").classList.add("flex");$("modalBtn").onclick=()=>{$("modal").classList.add("hidden");$("modal").classList.remove("flex");start()};updateJokers();}
+$("walk").onclick=()=>{if(!active)return;finish("walk","💰","¡Te retiras como ganador!","Has decidido retirarte con "+money(prize)+". ¡Buena estrategia!");$("modalText").textContent="Te llevas "+money(prize)+". ¡Buena estrategia!"};
+$("start").onclick=start;
+$("fifty").onclick=()=>{if(!active||used.fifty)return;used.fifty=true;const q=questions[level],wrong=[0,1,2,3].filter(i=>i!==q.k).sort(()=>Math.random()-.5).slice(0,2);hidden=wrong;wrong.forEach(i=>$("answers").children[i].style.visibility="hidden");updateJokers();$("feedback").textContent="50:50: quedan dos opciones."};
+$("audience").onclick=()=>{if(!active||used.audience)return;used.audience=true;const q=questions[level],correct=58+Math.floor(Math.random()*31),left=100-correct;let vals=[Math.floor(left/3),Math.floor(left/3),Math.floor(left/3),0];vals[q.k]=correct;let rest=left;[0,1,2,3].filter(i=>i!==q.k).forEach((i,j)=>{vals[i]=j===2?rest:Math.floor(left/3);rest-=vals[i]});$("feedback").innerHTML="Votación del público: "+vals.map((v,i)=>" "+ "ABCD"[i]+": "+v+"%").join(" · ");updateJokers()};
+$("phone").onclick=()=>{if(!active||used.phone)return;used.phone=true;const q=questions[level];const hint=q.e;const likely=Math.random()<.8?q.k:[0,1,2,3].filter(i=>i!==q.k)[Math.floor(Math.random()*3)];$("feedback").textContent="Tu amigo dice: «Creo que es "+ "ABCD"[likely]+". "+hint+"»";updateJokers()};
+$("second").onclick=()=>{if(!active||used.second)return;secondArmed=true;$("feedback").textContent="Segunda oportunidad activada: si fallas una vez, podrás elegir de nuevo.";updateJokers()};
+$("walk").disabled=true;drawLadder();
+$("soundBtn").onclick=()=>{$("soundBtn").textContent=audioOn?"🔇":"🔊";audioOn=!audioOn};
+</script>
+</body></html>
